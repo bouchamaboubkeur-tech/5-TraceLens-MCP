@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import re
 from typing import Literal
 
 import httpx
@@ -139,9 +140,98 @@ async def select(model, report, options, context):
             raise Unavailable("local model") from error
 
 
-async def investigate(host, task, model=None, variant="adaptive"):
+def evidence_plan(choice, actions, question):
+    """Resolve competing requests within the two remaining paired probes.
+
+    Qwen ranks the issue group. Explicit measurement requests must still be
+    covered when the model optimizes for only one half of a comparison.
+    """
+    words = set(re.findall(r"[a-z]+", question.lower()))
+    # "Continued on the next turn" is within-run continuity, while
+    # persistent issues are shared across runs. Keep those scopes separate.
+    if (
+        choice == "persistent status"
+        and "added status" in actions
+        and words & {"new", "newly", "introduced"}
+        and words & {"continue", "continued", "next", "propagate", "repeated"}
+    ):
+        choice = "added status"
+    timing = bool(
+        words
+        & {
+            "latency",
+            "delay",
+            "inference",
+            "wall",
+            "slowest",
+            "retries",
+            "retry",
+            "timing",
+            "timings",
+            "duration",
+            "p95",
+            "speed",
+        }
+    )
+    claim = bool(
+        words
+        & {
+            "claim",
+            "claims",
+            "classification",
+            "mismatch",
+            "status",
+            "category",
+            "divergence",
+            "discrepancy",
+        }
+    )
+    repeated = (
+        bool(
+            words
+            & {
+                "propagate",
+                "propagated",
+                "propagation",
+                "persisted",
+                "repeat",
+                "repeats",
+                "repeated",
+                "consecutive",
+                "continued",
+                "both",
+            }
+        )
+        and not timing
+    )
+    if timing and not claim:
+        return "latency"
+    if (
+        timing
+        and claim
+        and "status and latency" in actions
+        and choice in {"latency", "added status", "status and latency"}
+    ):
+        return "status and latency"
+    if (
+        (repeated or claim)
+        and not timing
+        and choice in {"latency", "status and latency"}
+        and "added status" in actions
+    ):
+        return "added status"
+    return choice
+
+
+async def investigate(host, task, model=None, variant="candidate"):
     host.trace.clear()
-    task = task.model_copy(update={"question": safe(task.question)[:600]})
+    task = task.model_copy(
+        update={
+            "question": safe(task.question)[:600],
+            "base": safe(task.base),
+            "candidate": safe(task.candidate) if task.candidate else None,
+        }
+    )
     report = Report(task=task)
     reader = Reader(host, report)
     focus = None
@@ -218,6 +308,9 @@ async def investigate(host, task, model=None, variant="adaptive"):
                 k: facts[k] for k in ("added", "resolved", "persistent")
             }
         choice = await select(model, report, options, context)
+        if variant == "candidate":
+            choice = evidence_plan(choice, actions, task.question)
+            report.model_steps[-1]["executed"] = choice
         if choice not in actions:
             raise Unavailable("inapplicable action")
         targets = actions[choice]
@@ -225,6 +318,23 @@ async def investigate(host, task, model=None, variant="adaptive"):
             await status(*targets[0])
         if "latency" in choice:
             await timing()
+        if variant == "candidate":
+            # Confirm a repeated mismatch only when two adjacent turns in
+            # the same conversation failed. Never infer propagation by count.
+            if len(targets) > 1 and report.attempts <= 6:
+                first, second = targets
+                if first[:2] == second[:2] and first[2] + 1 == second[2]:
+                    await status(*second)
+                    report.model_steps[-1]["follow_up"] = "check adjacent divergence"
+            elif (
+                choice in {"resolved status", "persistent status"}
+                and report.attempts <= 6
+                and re.search(
+                    r"\b(latency|timing|inference|delay)\b", task.question, re.I
+                )
+            ):
+                await timing()
+            return
         # A second failed turn can be a repeated symptom. Check it before
         # claiming that the divergence continued beyond the first observation.
         follow = {}
@@ -300,5 +410,5 @@ async def investigate(host, task, model=None, variant="adaptive"):
     if report.partial:
         report.next_step = "Incomplete investigation. " + report.next_step
     details = [v for k, v in report.facts.items() if k.startswith(("claim:", "time:"))]
-    report.analysis = "\n".join(details)
+    report.analysis = "\n\n".join(details)
     return report

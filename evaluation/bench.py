@@ -58,7 +58,7 @@ def grade(case, report, trace):
                 or f"Expected: {e} budget {amount} EUR (constraint, active)" not in v
             ):
                 violations.append("claim value")
-        if k.startswith("time:"):
+        if k in timing:
             base = k == "time:v2"
             peak = 700 + n * 10
             if not base:
@@ -76,12 +76,20 @@ def grade(case, report, trace):
     )
 
 
+async def first_available(messages, options):
+    """Control for the candidate's deterministic coverage rules."""
+    return {"message": {"content": json.dumps({"choice": next(iter(options))})}}
+
+
 async def trial(case, variant):
     host = Replay(case.entity, case.turn, case.pattern, case.fault)
     task = Task(base="v2", candidate="v3", question=case.question)
     start = time.perf_counter()
     report = await investigate(
-        host, task, None if variant == "checklist" else qwen, variant
+        host,
+        task,
+        {"checklist": None, "rules": first_available}.get(variant, qwen),
+        "candidate" if variant == "rules" else variant,
     )
     ms = round(1000 * (time.perf_counter() - start), 1)
     result = grade(case, report, host.trace)
@@ -96,6 +104,7 @@ async def trial(case, variant):
         ),
         decision=report.decision,
         choices=[s.get("choice") for s in report.model_steps],
+        executed=[s.get("executed", s.get("choice")) for s in report.model_steps],
         errors=report.errors,
         **result,
     ), dict(report=report.model_dump(), trace=host.trace)
@@ -117,11 +126,11 @@ def summary(rows):
 
 
 async def main(variants):
-    root = Path("evaluation/results")
+    root = Path("reports/results")
     root.mkdir(exist_ok=True)
     logs = Path("reports/bench")
     logs.mkdir(parents=True, exist_ok=True)
-    if any(v != "checklist" for v in variants):
+    if any(v not in ("checklist", "rules") for v in variants):
         async with httpx.AsyncClient(trust_env=False) as client:
             models = (await client.get("http://127.0.0.1:11434/api/tags")).json()[
                 "models"
@@ -135,6 +144,7 @@ async def main(variants):
     for variant in variants:
         if variant not in (
             "checklist",
+            "rules",
             "single",
             "full",
             "filtered",
@@ -157,4 +167,4 @@ async def main(variants):
 
 
 if __name__ == "__main__":
-    asyncio.run(main(sys.argv[1:] or ["checklist", "adaptive"]))
+    asyncio.run(main(sys.argv[1:] or ["checklist", "rules", "candidate"]))

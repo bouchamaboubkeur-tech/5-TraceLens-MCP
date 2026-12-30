@@ -56,3 +56,37 @@ def test_grader_rejects_fabricated_measurement():
     report = asyncio.run(investigate(host, Task(base="v2", candidate="v3")))
     report.facts["claim:v3:cedar0:2"] = "fabrication"
     assert not grade(case, report, host.trace)["ok"]
+
+
+def test_candidate_checks_adjacent_turns_before_stopping():
+    case = list(cases("dev"))[1]
+    host = Replay(case.entity, case.turn, case.pattern, case.fault)
+
+    async def choose(messages, options):
+        return {"message": {"content": json.dumps({"choice": "status and latency"})}}
+
+    report = asyncio.run(
+        investigate(
+            host, Task(base="v2", candidate="v3", question=case.question), choose
+        )
+    )
+    assert report.attempts == 7
+    assert any(k.startswith("repeated:") for k in report.facts)
+    assert grade(case, report, host.trace)["ok"]
+
+
+def test_candidate_repairs_once_then_stops():
+    case = next(cases("dev"))
+    host = Replay(case.entity, case.turn, case.pattern, case.fault)
+    replies = iter(["invalid", "added status"])
+
+    async def choose(messages, options):
+        return {"message": {"content": json.dumps({"choice": next(replies)})}}
+
+    report = asyncio.run(
+        investigate(
+            host, Task(base="v2", candidate="v3", question=case.question), choose
+        )
+    )
+    assert not report.partial and report.errors == ["rejected model choice"]
+    assert grade(case, report, host.trace)["ok"]

@@ -67,8 +67,11 @@ def test_live_mcp_without_inference():
                         f"{c}:{n}" for c, n, _ in host.trace[2]["value"]["added"]
                     ] == row["added"]
                 if row["decision"] == "hold":
-                    assert "350 EUR (fact, active)" in report.findings[-1]
-                    assert "350 EUR (constraint, active)" in report.findings[-1]
+                    assert "350 EUR (fact, active)" in report.facts["claim:v3:nova:6"]
+                    assert (
+                        "350 EUR (constraint, active)"
+                        in report.facts["claim:v3:nova:6"]
+                    )
             for intent in ("added status", "latency"):
                 host.trace.clear()
 
@@ -84,7 +87,9 @@ def test_live_mcp_without_inference():
                         }
                     }
 
-                report = await investigate(host, Task(base="v2", candidate="v3"), model)
+                report = await investigate(
+                    host, Task(base="v2", candidate="v3", question=intent), model
+                )
                 assert (
                     report.calls <= 8
                     and report.analysis
@@ -95,6 +100,11 @@ def test_live_mcp_without_inference():
                     if intent == "latency"
                     else "runs__inspect_turn"
                 )
+            # Loss of a discovered capability must not erase the release blocker.
+            host.catalog.pop("specs__expected_state")
+            partial = await investigate(host, Task(base="v2", candidate="v3"))
+            assert partial.partial and partial.decision == "hold"
+            assert not partial.analysis and "added" in partial.facts
 
     asyncio.run(exercise())
 
@@ -107,3 +117,23 @@ def test_substitute_runs_server():
             assert report.decision == "pass"
 
     asyncio.run(exercise())
+
+
+def test_turn_continuity_differs_from_cross_run_persistence():
+    from tracelens.agent import evidence_plan
+
+    actions = {"added status": [], "persistent status": []}
+    assert (
+        evidence_plan(
+            "persistent status",
+            actions,
+            "Did the new mismatch continue on the next turn?",
+        )
+        == "added status"
+    )
+    assert (
+        evidence_plan(
+            "persistent status", actions, "What persisted across both releases?"
+        )
+        == "persistent status"
+    )

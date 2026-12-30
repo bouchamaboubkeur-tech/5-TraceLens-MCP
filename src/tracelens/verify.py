@@ -160,6 +160,7 @@ def compare(task, trace, fixture):
                 return "insufficient_evidence", {
                     "coverage": f"Unreconciled issue counts [{ref}]"
                 }
+    peaks = []
     for run in (task.base, task.candidate):
         try:
             t, r = lookup("runs__slowest_turn", run=run, mode=task.mode)
@@ -170,6 +171,21 @@ def compare(task, trace, fixture):
         facts[f"time:{run}"] = (
             f"{run} slowest [{r}] {identifier(t['case'])}:{t['n']} visible {number(t['visible_ms'])} ms, inference {number(t['inference_ms'])} ms, retries {number(t['retries'])}"
         )
+        peaks.append((t, r))
+    if len(peaks) == 2:
+        (before, i), (after, j) = peaks
+        visible = after["visible_ms"] - before["visible_ms"]
+        inference = after["inference_ms"] - before["inference_ms"]
+        matched = (before["case"], before["n"]) == (after["case"], after["n"])
+        scope_note = (
+            "Same turn."
+            if matched
+            else "Different turns, so this is not a matched comparison."
+        )
+        facts["time:contrast"] = (
+            f"Peak changes [{i}, {j}] visible {visible:+.2f} ms, inference {inference:+.2f} ms. {scope_note}"
+        )
+    divergences = {}
     for run, case, n in sorted(valid):
         try:
             actual, x = lookup("runs__inspect_turn", run=run, case=case, turn=n)
@@ -193,6 +209,12 @@ def compare(task, trace, fixture):
         facts[f"claim:{run}:{case}:{n}"] = (
             f"{run} {case}:{n} [{x}, {y}] observed instead: {extra}. Expected: {missing}."
         )
+        previous = divergences.get((run, case, n - 1))
+        if previous and previous[:2] == (left - right, right - left):
+            facts[f"repeated:{run}:{case}:{n}"] = (
+                f"{run} {case} [{previous[2]}, {previous[3]}, {x}, {y}] turns {n - 1} and {n} have the same claim mismatch. This does not establish a shared cause."
+            )
+        divergences[run, case, n] = (left - right, right - left, x, y)
     return decision, facts
 
 
