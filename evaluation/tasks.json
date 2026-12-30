@@ -1,0 +1,5 @@
+[
+ {"base":"v2","candidate":"v3","mode":"replay","decision":"hold","added":["nova:5","nova:6"],"reason":"New active claim failures despite unchanged graph F1."},
+ {"base":"v3","candidate":"v4","mode":"replay","decision":"pass","added":[],"reason":"All 12 required statuses correct and all turns complete."},
+ {"base":"v2","candidate":null,"mode":"replay","decision":"insufficient_evidence","reason":"More than one possible candidate. Ask for the version."}
+]
