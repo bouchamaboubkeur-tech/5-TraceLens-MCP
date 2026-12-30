@@ -85,7 +85,11 @@ def test_live_mcp_without_inference():
                     }
 
                 report = await investigate(host, Task(base="v2", candidate="v3"), model)
-                assert report.calls <= 8 and report.analysis == "done"
+                assert (
+                    report.calls <= 8
+                    and report.analysis
+                    and "done" not in report.analysis
+                )
                 assert host.trace[3]["tool"] == (
                     "runs__slowest_turn"
                     if intent == "latency"

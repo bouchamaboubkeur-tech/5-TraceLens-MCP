@@ -34,13 +34,19 @@ async def main():
     )
     brief = "\n\n".join(
         [
-            f"# {report.decision.upper()} | {task.mode} | {task.base} -> {task.candidate or '?'}",
-            *report.findings,
+            f"# {report.decision.upper()} | {task.mode} | {report.task.base} -> {report.task.candidate or '?'}",
+            *(
+                v
+                for k, v in report.facts.items()
+                if not k.startswith(("time:", "claim:"))
+            ),
             report.next_step,
         ]
     )
+    if report.errors:
+        brief += "\n\nDiagnostics: " + ", ".join(report.errors)
     if report.analysis:
-        brief += "\n\n## Qwen interpretation (unverified)\n\n" + report.analysis
+        brief += "\n\n## Evidence summary\n\n" + report.analysis
     (folder / "brief.md").write_text(brief, encoding="utf8")
     print(brief.replace("→", "->"), folder, sep="\n")
 
