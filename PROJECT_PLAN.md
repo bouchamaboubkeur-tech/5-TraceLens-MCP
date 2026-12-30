@@ -1,6 +1,6 @@
 # TraceLens MCP — Investigating regressions in AI systems
 
-**Decision document and build plan · No implementation yet**
+**Decision document and build plan · Phases 0–3 implemented. See [README](README.md) for the working scope and known limitations.**
 
 > A new version of an AI application passed its headline benchmark. Should we ship it? TraceLens compares runs, finds the examples that changed, tests competing explanations and recommends a release decision with an evidence trail.
 
