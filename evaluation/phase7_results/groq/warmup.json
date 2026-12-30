@@ -1,0 +1,7 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "prompt_eval_count": 113,
+  "eval_count": 37,
+  "cached": 0,
+  "total_duration": 363129300
+}

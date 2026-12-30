@@ -67,8 +67,14 @@ npx -y @modelcontextprotocol/inspector --cli .venv/Scripts/python.exe src/tracel
 
 The included synthetic snapshots come from Synapse Phase 10 reports v2–v4. [The importer](scripts/import_synapse.py) checks their fixture digest and selects measurement fields. Expected states follow the original scorer's budget replacement and suggestion rules. The source reports lack a scorer revision. The four familiar conversations do not measure generalization.
 
-## Evaluation
+## Phase 7 · Reserved evaluation
+
+[Read the full Qwen3 8B vs GPT-OSS 120B comparison](evaluation/PHASE7.md) · [Reproduce the measurements](evaluation/PHASE7_METHOD.md)
+
+On 30 reserved synthetic investigations, the local agent passed **25/30**. The hosted agent passed **18/30** on its first attempts and **24/30** after collecting the seven rate-limited answers. Both systems made all 30 release decisions correctly. The gap was in collecting the requested evidence and handling unavailable tools.
+
+## Development evaluation
 
 The local Qwen agent and a rules-only control both passed 30/30 development cases. On a separate set of twelve questions about the same evidence, the agent answered 10 correctly and the control answered 5. The [evaluation report](evaluation/RESULTS.md) includes the two misses, raw results, latency comparisons and reproduction commands.
 
-Phases 0–6 are implemented. The original Phase 3 demos remain available under evaluation/demo/status and evaluation/demo/latency for comparison. The current agent checks adjacent failures, compares timing across runs and reports partial evidence when a lookup fails. It supports the bundled Synapse schema. Both servers run under one OS account. The 30 reserved cases and optional Groq comparison remain for Phase 7.
+Phases 0–7 are implemented. The original Phase 3 demos remain available under evaluation/demo/status and evaluation/demo/latency for comparison. The current agent checks adjacent failures, compares timing across runs and reports partial evidence when a lookup fails. It supports the bundled Synapse schema. Both servers run under one OS account. The Groq adapter is isolated in evaluation code. Normal CLI investigations stay local.

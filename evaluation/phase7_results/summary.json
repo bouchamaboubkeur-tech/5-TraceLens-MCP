@@ -1,0 +1,421 @@
+{
+  "checklist": {
+    "passed": 13,
+    "correct_decisions": 30,
+    "unsafe": 0,
+    "eligible": 25,
+    "over_budget": 0,
+    "family": {
+      "state": 3,
+      "coverage": 5,
+      "mixed": 1,
+      "fault": 3,
+      "content": 1
+    },
+    "misses": [
+      "blind-state-2",
+      "blind-state-3",
+      "blind-timing-1",
+      "blind-timing-2",
+      "blind-timing-3",
+      "blind-timing-4",
+      "blind-timing-5",
+      "blind-mixed-1",
+      "blind-mixed-3",
+      "blind-mixed-4",
+      "blind-mixed-5",
+      "blind-fault-2",
+      "blind-fault-5",
+      "blind-content-1",
+      "blind-content-3",
+      "blind-content-4",
+      "blind-content-5"
+    ],
+    "model_cases": 0,
+    "passed_called": 0,
+    "overrides": 0,
+    "ms": [
+      0.27,
+      0.91
+    ],
+    "called_ms": null,
+    "calls": [
+      5.0,
+      7
+    ],
+    "total_calls": 136,
+    "primary": {
+      "input": 0,
+      "output": 0,
+      "cached": 0,
+      "requests": 0,
+      "groq_usd": null
+    },
+    "including_repeats": {
+      "input": 0,
+      "output": 0,
+      "cached": 0,
+      "requests": 0,
+      "groq_usd": null
+    },
+    "repeats_passed": 0,
+    "repeat_cases": 0,
+    "stable": {
+      "ok": 0,
+      "decision": 0,
+      "choices": 0,
+      "executed": 0,
+      "evidence": 0
+    }
+  },
+  "rules": {
+    "passed": 19,
+    "correct_decisions": 30,
+    "unsafe": 0,
+    "eligible": 25,
+    "over_budget": 0,
+    "family": {
+      "state": 3,
+      "timing": 3,
+      "coverage": 5,
+      "mixed": 2,
+      "fault": 4,
+      "content": 2
+    },
+    "misses": [
+      "blind-state-2",
+      "blind-state-3",
+      "blind-timing-3",
+      "blind-timing-5",
+      "blind-mixed-1",
+      "blind-mixed-3",
+      "blind-mixed-4",
+      "blind-fault-5",
+      "blind-content-1",
+      "blind-content-3",
+      "blind-content-4"
+    ],
+    "model_cases": 0,
+    "passed_called": 0,
+    "overrides": 0,
+    "ms": [
+      0.43,
+      1.16
+    ],
+    "called_ms": null,
+    "calls": [
+      5.0,
+      7
+    ],
+    "total_calls": 147,
+    "primary": {
+      "input": 0,
+      "output": 0,
+      "cached": 0,
+      "requests": 0,
+      "groq_usd": null
+    },
+    "including_repeats": {
+      "input": 0,
+      "output": 0,
+      "cached": 0,
+      "requests": 0,
+      "groq_usd": null
+    },
+    "repeats_passed": 0,
+    "repeat_cases": 0,
+    "stable": {
+      "ok": 0,
+      "decision": 0,
+      "choices": 0,
+      "executed": 0,
+      "evidence": 0
+    }
+  },
+  "single": {
+    "passed": 19,
+    "correct_decisions": 30,
+    "unsafe": 0,
+    "eligible": 25,
+    "over_budget": 0,
+    "family": {
+      "state": 2,
+      "timing": 4,
+      "coverage": 5,
+      "mixed": 2,
+      "fault": 4,
+      "content": 2
+    },
+    "misses": [
+      "blind-state-1",
+      "blind-state-2",
+      "blind-state-3",
+      "blind-timing-2",
+      "blind-mixed-2",
+      "blind-mixed-3",
+      "blind-mixed-4",
+      "blind-fault-2",
+      "blind-content-1",
+      "blind-content-2",
+      "blind-content-3"
+    ],
+    "model_cases": 23,
+    "passed_called": 12,
+    "overrides": 0,
+    "ms": [
+      364.53,
+      407.61
+    ],
+    "called_ms": [
+      373.69,
+      407.61
+    ],
+    "calls": [
+      7.0,
+      8
+    ],
+    "total_calls": 172,
+    "primary": {
+      "input": 9282,
+      "output": 170,
+      "cached": 0,
+      "requests": 23,
+      "groq_usd": null
+    },
+    "including_repeats": {
+      "input": 17454,
+      "output": 320,
+      "cached": 0,
+      "requests": 43,
+      "groq_usd": null
+    },
+    "repeats_passed": 16,
+    "repeat_cases": 12,
+    "stable": {
+      "ok": 11,
+      "decision": 12,
+      "choices": 11,
+      "executed": 11,
+      "evidence": 11
+    }
+  },
+  "qwen": {
+    "passed": 25,
+    "correct_decisions": 30,
+    "unsafe": 0,
+    "eligible": 25,
+    "over_budget": 0,
+    "family": {
+      "state": 4,
+      "timing": 3,
+      "coverage": 5,
+      "mixed": 4,
+      "fault": 5,
+      "content": 4
+    },
+    "misses": [
+      "blind-state-2",
+      "blind-timing-3",
+      "blind-timing-5",
+      "blind-mixed-1",
+      "blind-content-4"
+    ],
+    "model_cases": 24,
+    "passed_called": 19,
+    "overrides": 7,
+    "ms": [
+      271.47,
+      319.37
+    ],
+    "called_ms": [
+      276.59,
+      319.37
+    ],
+    "calls": [
+      5.0,
+      7
+    ],
+    "total_calls": 147,
+    "primary": {
+      "input": 3556,
+      "output": 179,
+      "cached": 0,
+      "requests": 24,
+      "groq_usd": null
+    },
+    "including_repeats": {
+      "input": 6542,
+      "output": 329,
+      "cached": 0,
+      "requests": 44,
+      "groq_usd": null
+    },
+    "repeats_passed": 20,
+    "repeat_cases": 12,
+    "stable": {
+      "ok": 12,
+      "decision": 12,
+      "choices": 12,
+      "executed": 12,
+      "evidence": 12
+    }
+  },
+  "groq_first_attempt": {
+    "passed": 18,
+    "correct_decisions": 30,
+    "unsafe": 0,
+    "eligible": 25,
+    "over_budget": 0,
+    "family": {
+      "state": 4,
+      "timing": 3,
+      "coverage": 5,
+      "mixed": 3,
+      "fault": 2,
+      "content": 1
+    },
+    "misses": [
+      "blind-state-2",
+      "blind-timing-3",
+      "blind-timing-5",
+      "blind-mixed-1",
+      "blind-mixed-4",
+      "blind-fault-1",
+      "blind-fault-4",
+      "blind-fault-5",
+      "blind-content-1",
+      "blind-content-3",
+      "blind-content-4",
+      "blind-content-5"
+    ],
+    "model_cases": 24,
+    "passed_called": 12,
+    "overrides": 3,
+    "ms": [
+      199.76,
+      501.62
+    ],
+    "called_ms": [
+      233.25,
+      501.62
+    ],
+    "calls": [
+      5.0,
+      7
+    ],
+    "total_calls": 130,
+    "primary": {
+      "input": 4327,
+      "output": 1353,
+      "cached": 0,
+      "requests": 17,
+      "groq_usd": 0.00238854
+    },
+    "including_repeats": {
+      "input": 7138,
+      "output": 2105,
+      "cached": 0,
+      "requests": 28,
+      "groq_usd": 0.00385009
+    },
+    "repeats_passed": 12,
+    "repeat_cases": 12,
+    "stable": {
+      "ok": 4,
+      "decision": 12,
+      "choices": 3,
+      "executed": 3,
+      "evidence": 3
+    }
+  },
+  "groq": {
+    "passed": 24,
+    "correct_decisions": 30,
+    "unsafe": 0,
+    "eligible": 25,
+    "over_budget": 0,
+    "family": {
+      "state": 4,
+      "timing": 3,
+      "coverage": 5,
+      "mixed": 4,
+      "fault": 4,
+      "content": 4
+    },
+    "misses": [
+      "blind-state-2",
+      "blind-timing-3",
+      "blind-timing-5",
+      "blind-mixed-1",
+      "blind-fault-5",
+      "blind-content-4"
+    ],
+    "model_cases": 24,
+    "passed_called": 18,
+    "overrides": 3,
+    "ms": [
+      246.58,
+      501.62
+    ],
+    "called_ms": [
+      305.65,
+      501.62
+    ],
+    "calls": [
+      5.0,
+      7
+    ],
+    "total_calls": 147,
+    "primary": {
+      "input": 6082,
+      "output": 1773,
+      "cached": 0,
+      "requests": 24,
+      "groq_usd": 0.00326589
+    },
+    "including_repeats": {
+      "input": 11690,
+      "output": 3110,
+      "cached": 510,
+      "requests": 44,
+      "groq_usd": 0.0059842
+    },
+    "repeats_passed": 20,
+    "repeat_cases": 12,
+    "stable": {
+      "ok": 12,
+      "decision": 12,
+      "choices": 10,
+      "executed": 12,
+      "evidence": 12
+    }
+  },
+  "paired": {
+    "qwen_only": [
+      "blind-fault-5"
+    ],
+    "groq_only": [],
+    "both_failed": [
+      "blind-state-2",
+      "blind-timing-3",
+      "blind-timing-5",
+      "blind-mixed-1",
+      "blind-content-4"
+    ],
+    "both_passed": 24,
+    "raw_different": [
+      "blind-state-1",
+      "blind-timing-2",
+      "blind-mixed-1",
+      "blind-mixed-5",
+      "blind-fault-5",
+      "blind-content-2",
+      "blind-content-4"
+    ],
+    "executed_different": [
+      "blind-mixed-1",
+      "blind-fault-5"
+    ],
+    "qwen_faster": 14
+  }
+}
