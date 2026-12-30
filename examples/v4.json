@@ -1,0 +1,224 @@
+{
+  "source": "phase10-v4.json",
+  "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+  "model": "qwen3:8b",
+  "modes": {
+    "replay": {
+      "planned": 12,
+      "completed": 12,
+      "status_ok": 12,
+      "status_cases": 12,
+      "entity_f1": 1.0,
+      "relationship_f1": 1.0,
+      "visible_ms": [
+        12,
+        1444.49,
+        1505.72
+      ],
+      "inference_ms": [
+        12,
+        1032.49,
+        1278.23
+      ]
+    },
+    "isolated": {
+      "planned": 4,
+      "completed": 4,
+      "status_ok": 4,
+      "status_cases": 4,
+      "entity_f1": 1.0,
+      "relationship_f1": null,
+      "visible_ms": [
+        4,
+        1684.14,
+        1940.76
+      ],
+      "inference_ms": [
+        4,
+        673.27,
+        1430.93
+      ]
+    },
+    "burst": {
+      "planned": 4,
+      "completed": 4,
+      "status_ok": 4,
+      "status_cases": 4,
+      "entity_f1": 1.0,
+      "relationship_f1": null,
+      "visible_ms": [
+        4,
+        1973.01,
+        2972.02
+      ],
+      "inference_ms": [
+        4,
+        701.2,
+        1375.73
+      ]
+    }
+  },
+  "turns": [
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 1,
+      "visible_ms": 1505.72,
+      "inference_ms": 1034.59,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 2,
+      "visible_ms": 1004.24,
+      "inference_ms": 681.92,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 3,
+      "visible_ms": 1439.34,
+      "inference_ms": 1030.38,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 4,
+      "visible_ms": 1440.48,
+      "inference_ms": 1278.23,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 5,
+      "visible_ms": 1448.51,
+      "inference_ms": 1102.28,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 6,
+      "visible_ms": 525.58,
+      "inference_ms": 231.84,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 1,
+      "visible_ms": 1476.23,
+      "inference_ms": 954.06,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 2,
+      "visible_ms": 1007.77,
+      "inference_ms": 514.11,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 3,
+      "visible_ms": 1459.51,
+      "inference_ms": 1038.7,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 4,
+      "visible_ms": 1462.36,
+      "inference_ms": 1070.51,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 5,
+      "visible_ms": 1470.5,
+      "inference_ms": 1088.22,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 6,
+      "visible_ms": 543.9,
+      "inference_ms": 260.48,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 1,
+      "visible_ms": 1546.4,
+      "inference_ms": 1080.38,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 2,
+      "visible_ms": 1390.83,
+      "inference_ms": 248.77,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 3,
+      "visible_ms": 1940.76,
+      "inference_ms": 1430.93,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 4,
+      "visible_ms": 1821.89,
+      "inference_ms": 266.15,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 1,
+      "visible_ms": 1625.96,
+      "inference_ms": 1132.33,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 2,
+      "visible_ms": 1963.23,
+      "inference_ms": 258.47,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 3,
+      "visible_ms": 2972.02,
+      "inference_ms": 1375.73,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 4,
+      "visible_ms": 1982.8,
+      "inference_ms": 270.08,
+      "retries": 0
+    }
+  ],
+  "issues": []
+}

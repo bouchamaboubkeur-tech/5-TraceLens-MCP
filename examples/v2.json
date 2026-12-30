@@ -1,0 +1,361 @@
+{
+  "source": "phase10-v2.json",
+  "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+  "model": "qwen3:8b",
+  "modes": {
+    "replay": {
+      "planned": 12,
+      "completed": 12,
+      "status_ok": 10,
+      "status_cases": 12,
+      "entity_f1": 1.0,
+      "relationship_f1": 1.0,
+      "visible_ms": [
+        12,
+        1420.62,
+        1466.03
+      ],
+      "inference_ms": [
+        12,
+        1011.12,
+        1236.19
+      ]
+    },
+    "isolated": {
+      "planned": 4,
+      "completed": 3,
+      "status_ok": 1,
+      "status_cases": 4,
+      "entity_f1": 0.8571,
+      "relationship_f1": null,
+      "visible_ms": [
+        3,
+        1625.15,
+        1826.61
+      ],
+      "inference_ms": [
+        3,
+        1131.71,
+        1332.68
+      ]
+    },
+    "burst": {
+      "planned": 4,
+      "completed": 3,
+      "status_ok": 1,
+      "status_cases": 4,
+      "entity_f1": 0.8571,
+      "relationship_f1": null,
+      "visible_ms": [
+        3,
+        1955.43,
+        3095.63
+      ],
+      "inference_ms": [
+        3,
+        1171.3,
+        1441.06
+      ]
+    }
+  },
+  "turns": [
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 1,
+      "visible_ms": 1428.49,
+      "inference_ms": 1029.27,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 2,
+      "visible_ms": 948.55,
+      "inference_ms": 693.9,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 3,
+      "visible_ms": 1401.44,
+      "inference_ms": 1070.27,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 4,
+      "visible_ms": 1414.48,
+      "inference_ms": 1236.19,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 5,
+      "visible_ms": 1455.74,
+      "inference_ms": 1185.06,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 6,
+      "visible_ms": 509.52,
+      "inference_ms": 211.89,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 1,
+      "visible_ms": 1426.75,
+      "inference_ms": 943.38,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 2,
+      "visible_ms": 958.52,
+      "inference_ms": 508.76,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 3,
+      "visible_ms": 1439.59,
+      "inference_ms": 992.97,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 4,
+      "visible_ms": 1466.03,
+      "inference_ms": 1068.35,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 5,
+      "visible_ms": 1461.53,
+      "inference_ms": 1109.5,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 6,
+      "visible_ms": 505.53,
+      "inference_ms": 233.57,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 1,
+      "visible_ms": 1625.15,
+      "inference_ms": 1131.71,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 2,
+      "visible_ms": 1428.71,
+      "inference_ms": 224.73,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 3,
+      "visible_ms": 1826.61,
+      "inference_ms": 1332.68,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 1,
+      "visible_ms": 1676.71,
+      "inference_ms": 1171.3,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 2,
+      "visible_ms": 1955.43,
+      "inference_ms": 271.83,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 3,
+      "visible_ms": 3095.63,
+      "inference_ms": 1441.06,
+      "retries": 0
+    }
+  ],
+  "issues": [
+    {
+      "case": "atlas",
+      "turn": 3,
+      "kind": "active claims",
+      "mode": "replay",
+      "observed": [
+        [
+          [
+            "atlas",
+            "USES",
+            "fastapi",
+            ""
+          ],
+          "decision",
+          "active"
+        ],
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "nova",
+      "turn": 4,
+      "kind": "active claims",
+      "mode": "replay",
+      "observed": [
+        [
+          [
+            "nova",
+            "USES",
+            "postgresql",
+            ""
+          ],
+          "decision",
+          "active"
+        ],
+        [
+          [
+            "nova",
+            "USES",
+            "sqlite",
+            ""
+          ],
+          "hypothesis",
+          "active"
+        ],
+        [
+          [
+            "nova",
+            "budget",
+            250,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "isolated",
+      "turn": 1,
+      "kind": "active claims",
+      "mode": "isolated",
+      "observed": [
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "isolated",
+      "turn": 2,
+      "kind": "active claims",
+      "mode": "isolated",
+      "observed": [
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "isolated",
+      "turn": 4,
+      "kind": "InferenceError",
+      "mode": "isolated",
+      "observed": null
+    },
+    {
+      "case": "burst",
+      "turn": 1,
+      "kind": "active claims",
+      "mode": "burst",
+      "observed": [
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "burst",
+      "turn": 2,
+      "kind": "active claims",
+      "mode": "burst",
+      "observed": [
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "burst",
+      "turn": 4,
+      "kind": "InferenceError",
+      "mode": "burst",
+      "observed": null
+    }
+  ]
+}

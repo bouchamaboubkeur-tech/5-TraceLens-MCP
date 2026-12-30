@@ -1,0 +1,73 @@
+{
+  "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+  "cases": {
+    "atlas": {
+      "mode": "replay",
+      "messages": [
+        "I recommend FastAPI for the Atlas backend.",
+        "Yes, let's use FastAPI for Atlas.",
+        "The budget for Atlas is 500 EUR.",
+        "Change the Atlas budget from 500 EUR to 800 EUR.",
+        "What if Atlas used Flask instead?",
+        "Thanks!"
+      ],
+      "expected": [
+        "FastAPI:suggestion",
+        "FastAPI:decision",
+        "500:constraint",
+        "800:constraint",
+        "Flask:hypothesis",
+        null
+      ]
+    },
+    "nova": {
+      "mode": "replay",
+      "messages": [
+        "I suggest PostgreSQL for Nova.",
+        "Yes.",
+        "What if Nova used SQLite instead?",
+        "Nova has a budget of 250 EUR.",
+        "Change the Nova budget to 350 EUR.",
+        "Thanks!"
+      ],
+      "expected": [
+        "PostgreSQL:suggestion",
+        "PostgreSQL:decision",
+        "SQLite:hypothesis",
+        "250:constraint",
+        "350:constraint",
+        null
+      ]
+    },
+    "isolated": {
+      "mode": "live",
+      "messages": [
+        "My project Atlas has a budget of 500 EUR. Confirm the amount in one short sentence.",
+        null,
+        "Change the Atlas budget to 800 EUR. Confirm the updated amount in one short sentence.",
+        null
+      ],
+      "expected": [
+        "500:constraint",
+        null,
+        "800:constraint",
+        null
+      ]
+    },
+    "burst": {
+      "mode": "live",
+      "messages": [
+        "My project Atlas has a budget of 500 EUR. Confirm the amount in one short sentence.",
+        null,
+        "Change the Atlas budget to 800 EUR. Confirm the updated amount in one short sentence.",
+        null
+      ],
+      "expected": [
+        "500:constraint",
+        null,
+        "800:constraint",
+        null
+      ]
+    }
+  }
+}

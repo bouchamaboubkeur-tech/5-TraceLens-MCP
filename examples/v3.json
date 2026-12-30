@@ -1,0 +1,439 @@
+{
+  "source": "phase10-v3.json",
+  "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+  "model": "qwen3:8b",
+  "modes": {
+    "replay": {
+      "planned": 12,
+      "completed": 12,
+      "status_ok": 8,
+      "status_cases": 12,
+      "entity_f1": 1.0,
+      "relationship_f1": 1.0,
+      "visible_ms": [
+        12,
+        1444.62,
+        1481.75
+      ],
+      "inference_ms": [
+        12,
+        1058.83,
+        1294.93
+      ]
+    },
+    "isolated": {
+      "planned": 4,
+      "completed": 4,
+      "status_ok": 2,
+      "status_cases": 4,
+      "entity_f1": 1.0,
+      "relationship_f1": null,
+      "visible_ms": [
+        4,
+        1683.68,
+        1858.73
+      ],
+      "inference_ms": [
+        4,
+        708.42,
+        1391.03
+      ]
+    },
+    "burst": {
+      "planned": 4,
+      "completed": 4,
+      "status_ok": 2,
+      "status_cases": 4,
+      "entity_f1": 1.0,
+      "relationship_f1": null,
+      "visible_ms": [
+        4,
+        1923.56,
+        2833.44
+      ],
+      "inference_ms": [
+        4,
+        711.38,
+        1331.05
+      ]
+    }
+  },
+  "turns": [
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 1,
+      "visible_ms": 1442.94,
+      "inference_ms": 1110.62,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 2,
+      "visible_ms": 975.21,
+      "inference_ms": 705.85,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 3,
+      "visible_ms": 1467.44,
+      "inference_ms": 1111.19,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 4,
+      "visible_ms": 1450.28,
+      "inference_ms": 1294.93,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 5,
+      "visible_ms": 1481.75,
+      "inference_ms": 1078.44,
+      "retries": 0
+    },
+    {
+      "case": "atlas",
+      "mode": "replay",
+      "n": 6,
+      "visible_ms": 518.65,
+      "inference_ms": 262.69,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 1,
+      "visible_ms": 1447.57,
+      "inference_ms": 969.26,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 2,
+      "visible_ms": 982.64,
+      "inference_ms": 535.59,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 3,
+      "visible_ms": 1467.36,
+      "inference_ms": 1039.22,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 4,
+      "visible_ms": 1434.56,
+      "inference_ms": 1112.98,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 5,
+      "visible_ms": 1446.3,
+      "inference_ms": 1090.01,
+      "retries": 0
+    },
+    {
+      "case": "nova",
+      "mode": "replay",
+      "n": 6,
+      "visible_ms": 514.85,
+      "inference_ms": 234.04,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 1,
+      "visible_ms": 1617.97,
+      "inference_ms": 1127.58,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 2,
+      "visible_ms": 1528.83,
+      "inference_ms": 289.27,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 3,
+      "visible_ms": 1858.73,
+      "inference_ms": 1391.03,
+      "retries": 0
+    },
+    {
+      "case": "isolated",
+      "mode": "isolated",
+      "n": 4,
+      "visible_ms": 1749.39,
+      "inference_ms": 276.79,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 1,
+      "visible_ms": 1600.48,
+      "inference_ms": 1142.34,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 2,
+      "visible_ms": 1832.05,
+      "inference_ms": 228.12,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 3,
+      "visible_ms": 2833.44,
+      "inference_ms": 1331.05,
+      "retries": 0
+    },
+    {
+      "case": "burst",
+      "mode": "burst",
+      "n": 4,
+      "visible_ms": 2015.07,
+      "inference_ms": 280.42,
+      "retries": 0
+    }
+  ],
+  "issues": [
+    {
+      "case": "atlas",
+      "turn": 3,
+      "kind": "active claims",
+      "mode": "replay",
+      "observed": [
+        [
+          [
+            "atlas",
+            "USES",
+            "fastapi",
+            ""
+          ],
+          "decision",
+          "active"
+        ],
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "nova",
+      "turn": 4,
+      "kind": "active claims",
+      "mode": "replay",
+      "observed": [
+        [
+          [
+            "nova",
+            "USES",
+            "postgresql",
+            ""
+          ],
+          "decision",
+          "active"
+        ],
+        [
+          [
+            "nova",
+            "USES",
+            "sqlite",
+            ""
+          ],
+          "hypothesis",
+          "active"
+        ],
+        [
+          [
+            "nova",
+            "budget",
+            250,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "nova",
+      "turn": 5,
+      "kind": "active claims",
+      "mode": "replay",
+      "observed": [
+        [
+          [
+            "nova",
+            "USES",
+            "postgresql",
+            ""
+          ],
+          "decision",
+          "active"
+        ],
+        [
+          [
+            "nova",
+            "USES",
+            "sqlite",
+            ""
+          ],
+          "hypothesis",
+          "active"
+        ],
+        [
+          [
+            "nova",
+            "budget",
+            350,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "nova",
+      "turn": 6,
+      "kind": "active claims",
+      "mode": "replay",
+      "observed": [
+        [
+          [
+            "nova",
+            "USES",
+            "postgresql",
+            ""
+          ],
+          "decision",
+          "active"
+        ],
+        [
+          [
+            "nova",
+            "USES",
+            "sqlite",
+            ""
+          ],
+          "hypothesis",
+          "active"
+        ],
+        [
+          [
+            "nova",
+            "budget",
+            350,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "isolated",
+      "turn": 1,
+      "kind": "active claims",
+      "mode": "isolated",
+      "observed": [
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "isolated",
+      "turn": 2,
+      "kind": "active claims",
+      "mode": "isolated",
+      "observed": [
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "burst",
+      "turn": 1,
+      "kind": "active claims",
+      "mode": "burst",
+      "observed": [
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    },
+    {
+      "case": "burst",
+      "turn": 2,
+      "kind": "active claims",
+      "mode": "burst",
+      "observed": [
+        [
+          [
+            "atlas",
+            "budget",
+            500,
+            "EUR"
+          ],
+          "fact",
+          "active"
+        ]
+      ]
+    }
+  ]
+}
