@@ -23,7 +23,7 @@ async def main():
     if args.ask:
         task.question = args.ask
     async with connect() as host:
-        report = await investigate(host, task, qwen if args.ask else None, "semantic")
+        report = await investigate(host, task, qwen if args.ask else None)
     folder = Path("reports") / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     folder.mkdir(parents=True)
     (folder / "decision.json").write_text(

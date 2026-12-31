@@ -224,7 +224,7 @@ def evidence_plan(choice, actions, question):
     return choice
 
 
-async def investigate(host, task, model=None, variant="candidate"):
+async def investigate(host, task, model=None, variant="semantic"):
     host.trace.clear()
     task = task.model_copy(
         update={

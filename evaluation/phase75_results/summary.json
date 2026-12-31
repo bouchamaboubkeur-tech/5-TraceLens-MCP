@@ -1,0 +1,304 @@
+{
+  "qwen": {
+    "throttled": {},
+    "paired": {
+      "False-True": [
+        "direction-1",
+        "combined-2",
+        "combined-3",
+        "combined-4",
+        "continuity-1",
+        "exclusions-1",
+        "exclusions-4",
+        "two_changes-1",
+        "two_changes-2",
+        "two_changes-3",
+        "two_changes-4"
+      ],
+      "True-False": [],
+      "True-True": [
+        "direction-2",
+        "direction-3",
+        "direction-4",
+        "performance-1",
+        "performance-2",
+        "performance-3",
+        "performance-4",
+        "continuity-3",
+        "continuity-4",
+        "exclusions-2",
+        "exclusions-3"
+      ],
+      "False-False": [
+        "combined-1",
+        "continuity-2"
+      ]
+    },
+    "paired_exact": {
+      "False-True": [
+        "direction-1",
+        "direction-3",
+        "performance-1",
+        "combined-2",
+        "combined-3",
+        "combined-4",
+        "continuity-1",
+        "continuity-3",
+        "exclusions-1",
+        "exclusions-4",
+        "two_changes-1",
+        "two_changes-2",
+        "two_changes-3",
+        "two_changes-4"
+      ],
+      "True-False": [
+        "direction-2",
+        "exclusions-3"
+      ],
+      "True-True": [
+        "direction-4",
+        "performance-2",
+        "performance-3",
+        "performance-4",
+        "continuity-4",
+        "exclusions-2"
+      ],
+      "False-False": [
+        "combined-1",
+        "continuity-2"
+      ]
+    },
+    "before": {
+      "n": 24,
+      "passed": 11,
+      "exact": 8,
+      "median_ms": 304.0,
+      "p95_ms": 348.84,
+      "total_calls": 135,
+      "max_calls": 7,
+      "input_tokens": 3870,
+      "output_tokens": 172,
+      "cached": 0,
+      "errors": {
+        "retry runs__compare_runs": 5,
+        "retry runs__list_changes": 4
+      },
+      "decisions": {
+        "hold": 21,
+        "pass": 3
+      },
+      "misses": [
+        "direction-1",
+        "combined-1",
+        "combined-2",
+        "combined-3",
+        "combined-4",
+        "continuity-1",
+        "continuity-2",
+        "exclusions-1",
+        "exclusions-4",
+        "two_changes-1",
+        "two_changes-2",
+        "two_changes-3",
+        "two_changes-4"
+      ],
+      "overfetch": [
+        "direction-3",
+        "performance-1",
+        "continuity-3"
+      ],
+      "families": {
+        "combined": 0,
+        "continuity": 2,
+        "direction": 3,
+        "exclusions": 2,
+        "performance": 4,
+        "two_changes": 0
+      }
+    },
+    "after": {
+      "n": 24,
+      "passed": 22,
+      "exact": 20,
+      "median_ms": 268.48,
+      "p95_ms": 314.18,
+      "total_calls": 151,
+      "max_calls": 8,
+      "input_tokens": 5787,
+      "output_tokens": 166,
+      "cached": 0,
+      "errors": {
+        "retry runs__compare_runs": 5,
+        "retry runs__list_changes": 4
+      },
+      "decisions": {
+        "hold": 21,
+        "pass": 3
+      },
+      "misses": [
+        "combined-1",
+        "continuity-2"
+      ],
+      "overfetch": [
+        "direction-2",
+        "exclusions-3"
+      ],
+      "families": {
+        "combined": 3,
+        "continuity": 3,
+        "direction": 4,
+        "exclusions": 4,
+        "performance": 4,
+        "two_changes": 4
+      }
+    }
+  },
+  "groq": {
+    "throttled": {
+      "no_response_before": 1
+    },
+    "paired": {
+      "False-True": [
+        "performance-1",
+        "combined-1",
+        "combined-2",
+        "combined-3",
+        "continuity-2",
+        "exclusions-1",
+        "exclusions-4",
+        "two_changes-1",
+        "two_changes-2",
+        "two_changes-3",
+        "two_changes-4"
+      ],
+      "True-False": [
+        "performance-3"
+      ],
+      "True-True": [
+        "direction-1",
+        "direction-2",
+        "direction-3",
+        "direction-4",
+        "performance-2",
+        "performance-4",
+        "combined-4",
+        "continuity-1",
+        "continuity-3",
+        "continuity-4",
+        "exclusions-2",
+        "exclusions-3"
+      ],
+      "False-False": []
+    },
+    "paired_exact": {
+      "False-True": [
+        "direction-3",
+        "performance-1",
+        "combined-1",
+        "combined-2",
+        "combined-3",
+        "continuity-2",
+        "continuity-3",
+        "exclusions-1",
+        "exclusions-4",
+        "two_changes-1",
+        "two_changes-2",
+        "two_changes-3",
+        "two_changes-4"
+      ],
+      "True-False": [
+        "performance-3"
+      ],
+      "True-True": [
+        "direction-1",
+        "direction-2",
+        "direction-4",
+        "performance-2",
+        "performance-4",
+        "combined-4",
+        "continuity-1",
+        "continuity-4",
+        "exclusions-2",
+        "exclusions-3"
+      ],
+      "False-False": []
+    },
+    "before": {
+      "n": 24,
+      "passed": 13,
+      "exact": 11,
+      "median_ms": 390.78,
+      "p95_ms": 611.72,
+      "total_calls": 139,
+      "max_calls": 8,
+      "input_tokens": 6509,
+      "output_tokens": 1969,
+      "cached": 0,
+      "errors": {
+        "retry runs__compare_runs": 5,
+        "retry runs__list_changes": 4
+      },
+      "decisions": {
+        "hold": 21,
+        "pass": 3
+      },
+      "misses": [
+        "performance-1",
+        "combined-1",
+        "combined-2",
+        "combined-3",
+        "continuity-2",
+        "exclusions-1",
+        "exclusions-4",
+        "two_changes-1",
+        "two_changes-2",
+        "two_changes-3",
+        "two_changes-4"
+      ],
+      "overfetch": [
+        "direction-3",
+        "continuity-3"
+      ],
+      "families": {
+        "combined": 1,
+        "continuity": 3,
+        "direction": 4,
+        "exclusions": 2,
+        "performance": 3,
+        "two_changes": 0
+      }
+    },
+    "after": {
+      "n": 24,
+      "passed": 23,
+      "exact": 23,
+      "median_ms": 230.64,
+      "p95_ms": 707.91,
+      "total_calls": 149,
+      "max_calls": 8,
+      "input_tokens": 10003,
+      "output_tokens": 1418,
+      "cached": 3840,
+      "errors": {
+        "retry runs__compare_runs": 5,
+        "retry runs__list_changes": 4
+      },
+      "decisions": {
+        "hold": 21,
+        "pass": 3
+      },
+      "misses": [
+        "performance-3"
+      ],
+      "overfetch": [],
+      "families": {
+        "combined": 4,
+        "continuity": 4,
+        "direction": 4,
+        "exclusions": 4,
+        "performance": 3,
+        "two_changes": 4
+      }
+    }
+  }
+}

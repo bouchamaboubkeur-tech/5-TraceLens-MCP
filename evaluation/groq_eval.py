@@ -58,6 +58,7 @@ class Groq:
         self.delay = 0
 
     async def __call__(self, messages, options):
+        self.last_status = None
         body = payload(messages, options)
         start = time.perf_counter_ns()
         async with httpx.AsyncClient(timeout=45, trust_env=False) as client:

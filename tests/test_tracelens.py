@@ -72,7 +72,7 @@ def test_live_mcp_without_inference():
                         "350 EUR (constraint, active)"
                         in report.facts["claim:v3:nova:6"]
                     )
-            for intent in ("added status", "latency"):
+            for intent in ("new", "timing"):
                 host.trace.clear()
 
                 async def model(messages, options):
@@ -96,9 +96,7 @@ def test_live_mcp_without_inference():
                     and "done" not in report.analysis
                 )
                 assert host.trace[3]["tool"] == (
-                    "runs__slowest_turn"
-                    if intent == "latency"
-                    else "runs__inspect_turn"
+                    "runs__slowest_turn" if intent == "timing" else "runs__inspect_turn"
                 )
             # Loss of a discovered capability must not erase the release blocker.
             host.catalog.pop("specs__expected_state")

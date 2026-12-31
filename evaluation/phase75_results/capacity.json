@@ -1,0 +1,30 @@
+{
+  "before": {
+    "ok": [
+      "combined-2",
+      "combined-3",
+      "exclusions-1",
+      "exclusions-4",
+      "two_changes-1",
+      "two_changes-2",
+      "two_changes-3",
+      "two_changes-4"
+    ],
+    "exact": [
+      "direction-3",
+      "combined-2",
+      "combined-3",
+      "continuity-3",
+      "exclusions-1",
+      "exclusions-4",
+      "two_changes-1",
+      "two_changes-2",
+      "two_changes-3",
+      "two_changes-4"
+    ]
+  },
+  "after": {
+    "ok": [],
+    "exact": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": {
+    "base": "v2",
+    "candidate": "v3",
+    "mode": "replay",
+    "question": "Show the new failure alongside the one that also existed before."
+  },
+  "decision": "hold",
+  "findings": [
+    "Status [E2] 10/12 → 8/12 (-16.67 pp)",
+    "Entity / relationship F1 [E2] 1.0 / 1.0 → 1.0 / 1.0",
+    "Visible p95 [E2] 1466.03 → 1481.75 ms",
+    "Completion [E2] 12/12 → 12/12",
+    "Added [E3] nova:5 active claims, nova:6 active claims",
+    "Resolved [E3] none",
+    "Persistent [E3] atlas:3 active claims, nova:4 active claims",
+    "v3 atlas:3 [E6, E7] observed instead: atlas budget 500 EUR (fact, active). Expected: atlas budget 500 EUR (constraint, active).",
+    "v3 nova:5 [E4, E5] observed instead: nova budget 350 EUR (fact, active). Expected: nova budget 350 EUR (constraint, active)."
+  ],
+  "next_step": "Replay affected turns with one controlled change at a time. Cause remains unproven.",
+  "analysis": "v3 atlas:3 [E6, E7] observed instead: atlas budget 500 EUR (fact, active). Expected: atlas budget 500 EUR (constraint, active).\n\nv3 nova:5 [E4, E5] observed instead: nova budget 350 EUR (fact, active). Expected: nova budget 350 EUR (constraint, active).",
+  "calls": 7,
+  "model_steps": [
+    {
+      "model": "qwen3:8b",
+      "prompt_tokens": 232,
+      "tokens": 8,
+      "ns": 279569300,
+      "choice": "new+shared",
+      "executed": "new+shared",
+      "required": [
+        "new",
+        "shared"
+      ],
+      "completed": [
+        "new",
+        "shared"
+      ]
+    }
+  ],
+  "errors": [],
+  "attempts": 7,
+  "partial": false,
+  "facts": {
+    "status": "Status [E2] 10/12 → 8/12 (-16.67 pp)",
+    "graph": "Entity / relationship F1 [E2] 1.0 / 1.0 → 1.0 / 1.0",
+    "p95": "Visible p95 [E2] 1466.03 → 1481.75 ms",
+    "completion": "Completion [E2] 12/12 → 12/12",
+    "added": "Added [E3] nova:5 active claims, nova:6 active claims",
+    "resolved": "Resolved [E3] none",
+    "persistent": "Persistent [E3] atlas:3 active claims, nova:4 active claims",
+    "claim:v3:atlas:3": "v3 atlas:3 [E6, E7] observed instead: atlas budget 500 EUR (fact, active). Expected: atlas budget 500 EUR (constraint, active).",
+    "claim:v3:nova:5": "v3 nova:5 [E4, E5] observed instead: nova budget 350 EUR (fact, active). Expected: nova budget 350 EUR (constraint, active)."
+  }
+}

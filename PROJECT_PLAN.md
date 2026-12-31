@@ -1,6 +1,6 @@
 # TraceLens MCP — Investigating regressions in AI systems
 
-**Decision document and build plan · Phases 0–7 implemented · [Phase 7 results](evaluation/PHASE7.md). See [README](README.md) for the working scope and known limitations.**
+**Decision document and build plan · Phases 0–7.5 implemented · [Phase 7.5 results](evaluation/PHASE75.md) · [Phase 7 results](evaluation/PHASE7.md). See [README](README.md) for the working scope and known limitations.**
 
 > A new version of an AI application passed its headline benchmark. Should we ship it? TraceLens compares runs, finds the examples that changed, tests competing explanations and recommends a release decision with an evidence trail.
 
@@ -125,6 +125,7 @@ Estimated **five to seven part-time weeks** through the benchmark. Advance on ev
 | 5 · Testing · 4 days | Build the graded suite below. Freeze splits, baseline implementations and scoring rules. Run deterministic tests and local development trials. | Publish a development scorecard and categorize failures by component. Keep blind answers outside agent access. |
 | 6 · Optimization · 4–6 days | Run controlled Qwen experiments, review traces, add regression tests and freeze a candidate. | Document one improvement or rejected change with before/after numbers. Lock prompts, schemas, budgets and revision. |
 | 7 · Final testing · 2–3 days | Run blind Qwen and baseline evaluations. Only now add the isolated Groq test adapter and run the paired comparison. | Publish raw counts, misses, latency and limitations. Record unavailable provider tests as pending. |
+| 7.5 · Semantic planning | Compare the frozen Phase 7 planner and a compositional planner on fresh questions with both models. | Audit paired outcomes, scope, regressions and protocol replay. |
 | 8 · Portfolio release · 2 days | Write the README, architecture diagram, evaluation report, setup instructions and short CLI demo. | A fresh checkout can replay the demo without credentials and run local inference with Ollama. |
 | 9 · Optional interface | Only after the AI gates, build a small read-only trace viewer if it improves the explanation. | Render saved reports and citations without duplicating agent logic. No separate backend needed for static playback. |
 

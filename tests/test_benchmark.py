@@ -67,7 +67,10 @@ def test_candidate_checks_adjacent_turns_before_stopping():
 
     report = asyncio.run(
         investigate(
-            host, Task(base="v2", candidate="v3", question=case.question), choose
+            host,
+            Task(base="v2", candidate="v3", question=case.question),
+            choose,
+            "candidate",
         )
     )
     assert report.attempts == 7
@@ -85,7 +88,10 @@ def test_candidate_repairs_once_then_stops():
 
     report = asyncio.run(
         investigate(
-            host, Task(base="v2", candidate="v3", question=case.question), choose
+            host,
+            Task(base="v2", candidate="v3", question=case.question),
+            choose,
+            "candidate",
         )
     )
     assert not report.partial and report.errors == ["rejected model choice"]

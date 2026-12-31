@@ -74,7 +74,11 @@ async def run(name, provider=None):
         if file.exists()
         else []
     )
-    done = {(r["id"], r["arm"]) for r in rows if r.get("http_status") != 429}
+    done = {
+        (r["id"], r["arm"])
+        for r in rows
+        if r.get("http_status") != 429 and all("model" in u for u in r["usage"])
+    }
     model = qwen if name == "qwen" else provider or Groq(os.getenv("GROQ_API_KEY"))
     if name == "qwen":
         await qwen(WARM, {"ready": None})
