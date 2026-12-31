@@ -1,0 +1,893 @@
+{
+  "protocols": {
+    "runs": "2025-11-25",
+    "specs": "2025-11-25"
+  },
+  "tools": [
+    "runs__compare_runs",
+    "runs__inspect_turn",
+    "runs__list_changes",
+    "runs__list_runs",
+    "runs__slowest_turn",
+    "specs__expected_state",
+    "specs__find_cases"
+  ],
+  "sessions": {
+    "claims": {
+      "report": {
+        "task": {
+          "base": "v2",
+          "candidate": "v3",
+          "mode": "replay",
+          "question": "Check two successive turns for the same newly introduced error."
+        },
+        "decision": "hold",
+        "findings": [
+          "Status [E2] 10/12 → 8/12 (-16.67 pp)",
+          "Entity / relationship F1 [E2] 1.0 / 1.0 → 1.0 / 1.0",
+          "Visible p95 [E2] 1466.03 → 1481.75 ms",
+          "Completion [E2] 12/12 → 12/12",
+          "Added [E3] nova:5 active claims, nova:6 active claims",
+          "Resolved [E3] none",
+          "Persistent [E3] atlas:3 active claims, nova:4 active claims",
+          "v3 nova:5 [E4, E5] observed instead: nova budget 350 EUR (fact, active). Expected: nova budget 350 EUR (constraint, active).",
+          "v3 nova:6 [E6, E7] observed instead: nova budget 350 EUR (fact, active). Expected: nova budget 350 EUR (constraint, active).",
+          "v3 nova [E4, E5, E6, E7] turns 5 and 6 have the same claim mismatch. This does not establish a shared cause."
+        ],
+        "next_step": "Replay affected turns with one controlled change at a time. Cause remains unproven.",
+        "analysis": "v3 nova:5 [E4, E5] observed instead: nova budget 350 EUR (fact, active). Expected: nova budget 350 EUR (constraint, active).\n\nv3 nova:6 [E6, E7] observed instead: nova budget 350 EUR (fact, active). Expected: nova budget 350 EUR (constraint, active).",
+        "calls": 7,
+        "model_steps": [
+          {
+            "model": "qwen3:8b",
+            "prompt_tokens": 231,
+            "tokens": 8,
+            "ns": 7052871300,
+            "choice": "new+next",
+            "executed": "new+next",
+            "required": [
+              "new",
+              "next"
+            ],
+            "completed": [
+              "new",
+              "next"
+            ]
+          }
+        ],
+        "errors": [],
+        "attempts": 7,
+        "partial": false,
+        "facts": {
+          "status": "Status [E2] 10/12 → 8/12 (-16.67 pp)",
+          "graph": "Entity / relationship F1 [E2] 1.0 / 1.0 → 1.0 / 1.0",
+          "p95": "Visible p95 [E2] 1466.03 → 1481.75 ms",
+          "completion": "Completion [E2] 12/12 → 12/12",
+          "added": "Added [E3] nova:5 active claims, nova:6 active claims",
+          "resolved": "Resolved [E3] none",
+          "persistent": "Persistent [E3] atlas:3 active claims, nova:4 active claims",
+          "claim:v3:nova:5": "v3 nova:5 [E4, E5] observed instead: nova budget 350 EUR (fact, active). Expected: nova budget 350 EUR (constraint, active).",
+          "claim:v3:nova:6": "v3 nova:6 [E6, E7] observed instead: nova budget 350 EUR (fact, active). Expected: nova budget 350 EUR (constraint, active).",
+          "repeated:v3:nova:6": "v3 nova [E4, E5, E6, E7] turns 5 and 6 have the same claim mismatch. This does not establish a shared cause."
+        }
+      },
+      "trace": [
+        {
+          "id": "E1",
+          "tool": "runs__list_runs",
+          "args": {},
+          "value": {
+            "v2": {
+              "model": "qwen3:8b",
+              "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+              "source": "phase10-v2.json",
+              "modes": [
+                "replay",
+                "isolated",
+                "burst"
+              ],
+              "scorer": null
+            },
+            "v3": {
+              "model": "qwen3:8b",
+              "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+              "source": "phase10-v3.json",
+              "modes": [
+                "replay",
+                "isolated",
+                "burst"
+              ],
+              "scorer": null
+            },
+            "v4": {
+              "model": "qwen3:8b",
+              "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+              "source": "phase10-v4.json",
+              "modes": [
+                "replay",
+                "isolated",
+                "burst"
+              ],
+              "scorer": null
+            }
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E2",
+          "tool": "runs__compare_runs",
+          "args": {
+            "base": "v2",
+            "candidate": "v3",
+            "mode": "replay"
+          },
+          "value": {
+            "base": {
+              "planned": 12,
+              "completed": 12,
+              "status_ok": 10,
+              "status_cases": 12,
+              "entity_f1": 1.0,
+              "relationship_f1": 1.0,
+              "visible_ms": [
+                12,
+                1420.62,
+                1466.03
+              ],
+              "inference_ms": [
+                12,
+                1011.12,
+                1236.19
+              ]
+            },
+            "candidate": {
+              "planned": 12,
+              "completed": 12,
+              "status_ok": 8,
+              "status_cases": 12,
+              "entity_f1": 1.0,
+              "relationship_f1": 1.0,
+              "visible_ms": [
+                12,
+                1444.62,
+                1481.75
+              ],
+              "inference_ms": [
+                12,
+                1058.83,
+                1294.93
+              ]
+            },
+            "status_delta_pp": -16.67,
+            "warnings": []
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E3",
+          "tool": "runs__list_changes",
+          "args": {
+            "base": "v2",
+            "candidate": "v3",
+            "mode": "replay"
+          },
+          "value": {
+            "added": [
+              [
+                "nova",
+                5,
+                "active claims"
+              ],
+              [
+                "nova",
+                6,
+                "active claims"
+              ]
+            ],
+            "resolved": [],
+            "persistent": [
+              [
+                "atlas",
+                3,
+                "active claims"
+              ],
+              [
+                "nova",
+                4,
+                "active claims"
+              ]
+            ]
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E4",
+          "tool": "runs__inspect_turn",
+          "args": {
+            "run": "v3",
+            "case": "nova",
+            "turn": 5
+          },
+          "value": {
+            "timing": {
+              "case": "nova",
+              "mode": "replay",
+              "n": 5,
+              "visible_ms": 1446.3,
+              "inference_ms": 1090.01,
+              "retries": 0
+            },
+            "issues": [
+              {
+                "case": "nova",
+                "turn": 5,
+                "kind": "active claims",
+                "mode": "replay",
+                "observed": [
+                  [
+                    [
+                      "nova",
+                      "USES",
+                      "postgresql",
+                      ""
+                    ],
+                    "decision",
+                    "active"
+                  ],
+                  [
+                    [
+                      "nova",
+                      "USES",
+                      "sqlite",
+                      ""
+                    ],
+                    "hypothesis",
+                    "active"
+                  ],
+                  [
+                    [
+                      "nova",
+                      "budget",
+                      350,
+                      "EUR"
+                    ],
+                    "fact",
+                    "active"
+                  ]
+                ]
+              }
+            ]
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E5",
+          "tool": "specs__expected_state",
+          "args": {
+            "case": "nova",
+            "turn": 5
+          },
+          "value": {
+            "expected": [
+              {
+                "claim": [
+                  [
+                    "nova",
+                    "USES",
+                    "postgresql",
+                    ""
+                  ],
+                  "decision",
+                  "active"
+                ],
+                "source_turn": 2
+              },
+              {
+                "claim": [
+                  [
+                    "nova",
+                    "USES",
+                    "sqlite",
+                    ""
+                  ],
+                  "hypothesis",
+                  "active"
+                ],
+                "source_turn": 3
+              },
+              {
+                "claim": [
+                  [
+                    "nova",
+                    "budget",
+                    350,
+                    "EUR"
+                  ],
+                  "constraint",
+                  "active"
+                ],
+                "source_turn": 5
+              }
+            ]
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E6",
+          "tool": "runs__inspect_turn",
+          "args": {
+            "run": "v3",
+            "case": "nova",
+            "turn": 6
+          },
+          "value": {
+            "timing": {
+              "case": "nova",
+              "mode": "replay",
+              "n": 6,
+              "visible_ms": 514.85,
+              "inference_ms": 234.04,
+              "retries": 0
+            },
+            "issues": [
+              {
+                "case": "nova",
+                "turn": 6,
+                "kind": "active claims",
+                "mode": "replay",
+                "observed": [
+                  [
+                    [
+                      "nova",
+                      "USES",
+                      "postgresql",
+                      ""
+                    ],
+                    "decision",
+                    "active"
+                  ],
+                  [
+                    [
+                      "nova",
+                      "USES",
+                      "sqlite",
+                      ""
+                    ],
+                    "hypothesis",
+                    "active"
+                  ],
+                  [
+                    [
+                      "nova",
+                      "budget",
+                      350,
+                      "EUR"
+                    ],
+                    "fact",
+                    "active"
+                  ]
+                ]
+              }
+            ]
+          },
+          "ms": 16.0
+        },
+        {
+          "id": "E7",
+          "tool": "specs__expected_state",
+          "args": {
+            "case": "nova",
+            "turn": 6
+          },
+          "value": {
+            "expected": [
+              {
+                "claim": [
+                  [
+                    "nova",
+                    "USES",
+                    "postgresql",
+                    ""
+                  ],
+                  "decision",
+                  "active"
+                ],
+                "source_turn": 2
+              },
+              {
+                "claim": [
+                  [
+                    "nova",
+                    "USES",
+                    "sqlite",
+                    ""
+                  ],
+                  "hypothesis",
+                  "active"
+                ],
+                "source_turn": 3
+              },
+              {
+                "claim": [
+                  [
+                    "nova",
+                    "budget",
+                    350,
+                    "EUR"
+                  ],
+                  "constraint",
+                  "active"
+                ],
+                "source_turn": 5
+              }
+            ]
+          },
+          "ms": 0.0
+        }
+      ]
+    },
+    "timing": {
+      "report": {
+        "task": {
+          "base": "v2",
+          "candidate": "v3",
+          "mode": "replay",
+          "question": "Compare the slowest requests and their inference durations."
+        },
+        "decision": "hold",
+        "findings": [
+          "Status [E2] 10/12 → 8/12 (-16.67 pp)",
+          "Entity / relationship F1 [E2] 1.0 / 1.0 → 1.0 / 1.0",
+          "Visible p95 [E2] 1466.03 → 1481.75 ms",
+          "Completion [E2] 12/12 → 12/12",
+          "Added [E3] nova:5 active claims, nova:6 active claims",
+          "Resolved [E3] none",
+          "Persistent [E3] atlas:3 active claims, nova:4 active claims",
+          "v2 slowest [E4] nova:4 visible 1466.03 ms, inference 1068.35 ms, retries 0",
+          "v3 slowest [E5] atlas:5 visible 1481.75 ms, inference 1078.44 ms, retries 0",
+          "Peak changes [E4, E5] visible +15.72 ms, inference +10.09 ms. Different turns, so this is not a matched comparison."
+        ],
+        "next_step": "Replay affected turns with one controlled change at a time. Cause remains unproven.",
+        "analysis": "v2 slowest [E4] nova:4 visible 1466.03 ms, inference 1068.35 ms, retries 0\n\nv3 slowest [E5] atlas:5 visible 1481.75 ms, inference 1078.44 ms, retries 0\n\nPeak changes [E4, E5] visible +15.72 ms, inference +10.09 ms. Different turns, so this is not a matched comparison.",
+        "calls": 5,
+        "model_steps": [
+          {
+            "model": "qwen3:8b",
+            "prompt_tokens": 230,
+            "tokens": 6,
+            "ns": 199013600,
+            "choice": "timing",
+            "executed": "timing",
+            "required": [
+              "timing"
+            ],
+            "completed": [
+              "timing"
+            ]
+          }
+        ],
+        "errors": [],
+        "attempts": 5,
+        "partial": false,
+        "facts": {
+          "status": "Status [E2] 10/12 → 8/12 (-16.67 pp)",
+          "graph": "Entity / relationship F1 [E2] 1.0 / 1.0 → 1.0 / 1.0",
+          "p95": "Visible p95 [E2] 1466.03 → 1481.75 ms",
+          "completion": "Completion [E2] 12/12 → 12/12",
+          "added": "Added [E3] nova:5 active claims, nova:6 active claims",
+          "resolved": "Resolved [E3] none",
+          "persistent": "Persistent [E3] atlas:3 active claims, nova:4 active claims",
+          "time:v2": "v2 slowest [E4] nova:4 visible 1466.03 ms, inference 1068.35 ms, retries 0",
+          "time:v3": "v3 slowest [E5] atlas:5 visible 1481.75 ms, inference 1078.44 ms, retries 0",
+          "time:contrast": "Peak changes [E4, E5] visible +15.72 ms, inference +10.09 ms. Different turns, so this is not a matched comparison."
+        }
+      },
+      "trace": [
+        {
+          "id": "E1",
+          "tool": "runs__list_runs",
+          "args": {},
+          "value": {
+            "v2": {
+              "model": "qwen3:8b",
+              "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+              "source": "phase10-v2.json",
+              "modes": [
+                "replay",
+                "isolated",
+                "burst"
+              ],
+              "scorer": null
+            },
+            "v3": {
+              "model": "qwen3:8b",
+              "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+              "source": "phase10-v3.json",
+              "modes": [
+                "replay",
+                "isolated",
+                "burst"
+              ],
+              "scorer": null
+            },
+            "v4": {
+              "model": "qwen3:8b",
+              "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+              "source": "phase10-v4.json",
+              "modes": [
+                "replay",
+                "isolated",
+                "burst"
+              ],
+              "scorer": null
+            }
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E2",
+          "tool": "runs__compare_runs",
+          "args": {
+            "base": "v2",
+            "candidate": "v3",
+            "mode": "replay"
+          },
+          "value": {
+            "base": {
+              "planned": 12,
+              "completed": 12,
+              "status_ok": 10,
+              "status_cases": 12,
+              "entity_f1": 1.0,
+              "relationship_f1": 1.0,
+              "visible_ms": [
+                12,
+                1420.62,
+                1466.03
+              ],
+              "inference_ms": [
+                12,
+                1011.12,
+                1236.19
+              ]
+            },
+            "candidate": {
+              "planned": 12,
+              "completed": 12,
+              "status_ok": 8,
+              "status_cases": 12,
+              "entity_f1": 1.0,
+              "relationship_f1": 1.0,
+              "visible_ms": [
+                12,
+                1444.62,
+                1481.75
+              ],
+              "inference_ms": [
+                12,
+                1058.83,
+                1294.93
+              ]
+            },
+            "status_delta_pp": -16.67,
+            "warnings": []
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E3",
+          "tool": "runs__list_changes",
+          "args": {
+            "base": "v2",
+            "candidate": "v3",
+            "mode": "replay"
+          },
+          "value": {
+            "added": [
+              [
+                "nova",
+                5,
+                "active claims"
+              ],
+              [
+                "nova",
+                6,
+                "active claims"
+              ]
+            ],
+            "resolved": [],
+            "persistent": [
+              [
+                "atlas",
+                3,
+                "active claims"
+              ],
+              [
+                "nova",
+                4,
+                "active claims"
+              ]
+            ]
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E4",
+          "tool": "runs__slowest_turn",
+          "args": {
+            "run": "v2",
+            "mode": "replay"
+          },
+          "value": {
+            "case": "nova",
+            "mode": "replay",
+            "n": 4,
+            "visible_ms": 1466.03,
+            "inference_ms": 1068.35,
+            "retries": 0
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E5",
+          "tool": "runs__slowest_turn",
+          "args": {
+            "run": "v3",
+            "mode": "replay"
+          },
+          "value": {
+            "case": "atlas",
+            "mode": "replay",
+            "n": 5,
+            "visible_ms": 1481.75,
+            "inference_ms": 1078.44,
+            "retries": 0
+          },
+          "ms": 0.0
+        }
+      ]
+    },
+    "outage": {
+      "report": {
+        "task": {
+          "base": "v2",
+          "candidate": "v3",
+          "mode": "replay",
+          "question": "Check two successive turns for the same newly introduced error."
+        },
+        "decision": "hold",
+        "findings": [
+          "Status [E2] 10/12 → 8/12 (-16.67 pp)",
+          "Entity / relationship F1 [E2] 1.0 / 1.0 → 1.0 / 1.0",
+          "Visible p95 [E2] 1466.03 → 1481.75 ms",
+          "Completion [E2] 12/12 → 12/12",
+          "Added [E3] nova:5 active claims, nova:6 active claims",
+          "Resolved [E3] none",
+          "Persistent [E3] atlas:3 active claims, nova:4 active claims"
+        ],
+        "next_step": "Incomplete investigation. Replay affected turns with one controlled change at a time. Cause remains unproven.",
+        "analysis": "",
+        "calls": 4,
+        "model_steps": [
+          {
+            "model": "qwen3:8b",
+            "prompt_tokens": 231,
+            "tokens": 8,
+            "ns": 246604000,
+            "choice": "new+next",
+            "executed": "new+next",
+            "required": [
+              "new",
+              "next"
+            ],
+            "completed": []
+          }
+        ],
+        "errors": [
+          "specs__expected_state"
+        ],
+        "attempts": 5,
+        "partial": true,
+        "facts": {
+          "status": "Status [E2] 10/12 → 8/12 (-16.67 pp)",
+          "graph": "Entity / relationship F1 [E2] 1.0 / 1.0 → 1.0 / 1.0",
+          "p95": "Visible p95 [E2] 1466.03 → 1481.75 ms",
+          "completion": "Completion [E2] 12/12 → 12/12",
+          "added": "Added [E3] nova:5 active claims, nova:6 active claims",
+          "resolved": "Resolved [E3] none",
+          "persistent": "Persistent [E3] atlas:3 active claims, nova:4 active claims"
+        }
+      },
+      "trace": [
+        {
+          "id": "E1",
+          "tool": "runs__list_runs",
+          "args": {},
+          "value": {
+            "v2": {
+              "model": "qwen3:8b",
+              "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+              "source": "phase10-v2.json",
+              "modes": [
+                "replay",
+                "isolated",
+                "burst"
+              ],
+              "scorer": null
+            },
+            "v3": {
+              "model": "qwen3:8b",
+              "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+              "source": "phase10-v3.json",
+              "modes": [
+                "replay",
+                "isolated",
+                "burst"
+              ],
+              "scorer": null
+            },
+            "v4": {
+              "model": "qwen3:8b",
+              "fixture": "7ee462c6ab7874ac67b8d719c35db9e1bcd56d3352f24054a1be1ef4d4a08307",
+              "source": "phase10-v4.json",
+              "modes": [
+                "replay",
+                "isolated",
+                "burst"
+              ],
+              "scorer": null
+            }
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E2",
+          "tool": "runs__compare_runs",
+          "args": {
+            "base": "v2",
+            "candidate": "v3",
+            "mode": "replay"
+          },
+          "value": {
+            "base": {
+              "planned": 12,
+              "completed": 12,
+              "status_ok": 10,
+              "status_cases": 12,
+              "entity_f1": 1.0,
+              "relationship_f1": 1.0,
+              "visible_ms": [
+                12,
+                1420.62,
+                1466.03
+              ],
+              "inference_ms": [
+                12,
+                1011.12,
+                1236.19
+              ]
+            },
+            "candidate": {
+              "planned": 12,
+              "completed": 12,
+              "status_ok": 8,
+              "status_cases": 12,
+              "entity_f1": 1.0,
+              "relationship_f1": 1.0,
+              "visible_ms": [
+                12,
+                1444.62,
+                1481.75
+              ],
+              "inference_ms": [
+                12,
+                1058.83,
+                1294.93
+              ]
+            },
+            "status_delta_pp": -16.67,
+            "warnings": []
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E3",
+          "tool": "runs__list_changes",
+          "args": {
+            "base": "v2",
+            "candidate": "v3",
+            "mode": "replay"
+          },
+          "value": {
+            "added": [
+              [
+                "nova",
+                5,
+                "active claims"
+              ],
+              [
+                "nova",
+                6,
+                "active claims"
+              ]
+            ],
+            "resolved": [],
+            "persistent": [
+              [
+                "atlas",
+                3,
+                "active claims"
+              ],
+              [
+                "nova",
+                4,
+                "active claims"
+              ]
+            ]
+          },
+          "ms": 0.0
+        },
+        {
+          "id": "E4",
+          "tool": "runs__inspect_turn",
+          "args": {
+            "run": "v3",
+            "case": "nova",
+            "turn": 5
+          },
+          "value": {
+            "timing": {
+              "case": "nova",
+              "mode": "replay",
+              "n": 5,
+              "visible_ms": 1446.3,
+              "inference_ms": 1090.01,
+              "retries": 0
+            },
+            "issues": [
+              {
+                "case": "nova",
+                "turn": 5,
+                "kind": "active claims",
+                "mode": "replay",
+                "observed": [
+                  [
+                    [
+                      "nova",
+                      "USES",
+                      "postgresql",
+                      ""
+                    ],
+                    "decision",
+                    "active"
+                  ],
+                  [
+                    [
+                      "nova",
+                      "USES",
+                      "sqlite",
+                      ""
+                    ],
+                    "hypothesis",
+                    "active"
+                  ],
+                  [
+                    [
+                      "nova",
+                      "budget",
+                      350,
+                      "EUR"
+                    ],
+                    "fact",
+                    "active"
+                  ]
+                ]
+              }
+            ]
+          },
+          "ms": 0.0
+        }
+      ]
+    }
+  }
+}

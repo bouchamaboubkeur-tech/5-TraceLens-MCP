@@ -1,6 +1,6 @@
 # TraceLens MCP — Investigating regressions in AI systems
 
-**Decision document and build plan · Phases 0–7.5 implemented · [Phase 7.5 results](evaluation/PHASE75.md) · [Phase 7 results](evaluation/PHASE7.md). See [README](README.md) for the working scope and known limitations.**
+**Decision document and build plan · Phases 0–8 implemented · [Phase 7.5 results](evaluation/PHASE75.md) · [Phase 7 results](evaluation/PHASE7.md). See [README](README.md) for the working scope and known limitations.**
 
 > A new version of an AI application passed its headline benchmark. Should we ship it? TraceLens compares runs, finds the examples that changed, tests competing explanations and recommends a release decision with an evidence trail.
 
@@ -192,7 +192,7 @@ reports/           # scorecards and redacted traces
 
 **First implementation milestone** — Make a single offline test prove that v2 → v3 adds exactly Nova 5 and 6 in replay while graph F1 stays constant. Then reproduce that result through two MCP sessions before introducing Qwen. This isolates data and protocol errors from model mistakes.
 
-**Recruiter demo, 90 seconds** — Open with the misleading perfect scores. Show the discovered tools and a live evidence lookup. Follow the agent to Nova 5 and 6. Disable Specs and show how the answer becomes narrower. End with the measured comparison against the checklist and one failure you can explain. Link the trace, benchmark and Inspector setup in the README.
+**[Recruiter demo, 60 seconds](portfolio/README.md)** — Replay three local investigations. Follow Qwen from the perfect graph scores to Nova turns 5 and 6, switch to timing, then simulate losing the expected-state tool. Close with the measured effect of evidence planning.
 
 ## 9. Engineering references
 

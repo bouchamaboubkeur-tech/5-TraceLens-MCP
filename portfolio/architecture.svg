@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1030" viewBox="0 0 1800 1030" role="img" aria-labelledby="title description">
+<title id="title">TraceLens MCP architecture</title>
+<desc id="description">The command line sends a question to the Python host. The host gives Qwen a constrained menu and receives its plan. Two separate MCP client sessions connect over standard input and output to Runs for observations and Specs for expected states. The verifier checks the evidence before emitting a decision, brief and trace.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08101e"/><stop offset="1" stop-color="#112437"/></linearGradient>
+  <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="#b9c9ff" opacity=".12"/></pattern>
+  <marker id="green" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#63f3ce" stroke-width="1.4"/></marker>
+  <marker id="purple" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#b6a4ff" stroke-width="1.4"/></marker>
+  <marker id="blue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" fill="none" stroke="#82baff" stroke-width="1.4"/></marker>
+  <g id="server" fill="none" stroke="currentColor" stroke-width="3"><rect width="57" height="23" rx="6"/><rect y="30" width="57" height="23" rx="6"/><path d="M12 12h16M12 42h16"/><circle cx="44" cy="12" r="2"/><circle cx="44" cy="42" r="2"/></g>
+  <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#f4f8ff;font-size:33px;font-weight:600}
+    .h{font-size:44px;font-weight:700}.small{font-size:29px;font-weight:400;fill:#c0cee1}
+    .code{font:28px Consolas,"Liberation Mono",monospace;fill:#d1deef}
+    .label{font:bold 26px Consolas,"Liberation Mono",monospace;letter-spacing:1px}
+    .mint{fill:#63f3ce}.lav{fill:#b6a4ff}.blue{fill:#82baff}
+    .card{fill:#101e31;stroke:#33485e;stroke-width:2}
+    .rule{stroke:#33485e;stroke-width:2}
+  </style>
+</defs>
+<rect width="1800" height="1030" rx="32" fill="url(#bg)"/>
+<rect width="1800" height="1030" rx="32" fill="url(#grid)"/>
+<g transform="translate(95 83) rotate(-35)" fill="none" stroke-width="4">
+  <ellipse rx="39" ry="20" cy="-14" stroke="#b6a4ff"/><ellipse rx="39" ry="20" stroke="#82baff"/><ellipse rx="39" ry="20" cy="14" stroke="#63f3ce"/><circle r="5" fill="#fff"/>
+</g>
+<text x="162" y="98" class="h">TraceLens MCP</text>
+<text x="1740" y="94" text-anchor="end" class="label mint">LOCAL INVESTIGATION</text>
+<path d="M60 155H1740" class="rule"/>
+<rect x="56" y="214" width="406" height="221" rx="24" class="card"/>
+<path d="M96 266l15 15-15 15m26 0h24" stroke="#82baff" stroke-width="5" fill="none" stroke-linecap="round"/>
+<text x="169" y="292">CLI request</text>
+<text x="94" y="354" class="small">Two run IDs, a mode</text>
+<text x="94" y="395" class="small">and a question</text>
+<rect x="56" y="485" width="406" height="286" rx="24" class="card"/>
+<text x="94" y="546" class="label lav">OLLAMA</text>
+<text x="94" y="611" class="h">Qwen3 8B</text>
+<text x="94" y="672" class="small">Selects a plan from</text>
+<text x="94" y="713" class="small">the available goals</text>
+<path d="M464 323H613" stroke="#82baff" stroke-width="4" marker-end="url(#blue)"/>
+<path d="M615 584H468" stroke="#b6a4ff" stroke-width="4" marker-end="url(#purple)"/>
+<path d="M464 676H613" stroke="#b6a4ff" stroke-width="4" marker-end="url(#purple)"/>
+<text x="540" y="561" class="label lav" text-anchor="middle">MENU</text>
+<text x="540" y="653" class="label lav" text-anchor="middle">PLAN</text>
+<rect x="622" y="214" width="535" height="557" rx="24" fill="#12263c" stroke="#6384aa" stroke-width="2.5"/>
+<text x="665" y="287" class="h">Python host</text>
+<text x="665" y="340" class="small">Two MCP client sessions</text>
+<path d="M665 378H1114" class="rule"/>
+<g transform="translate(665 437)">
+  <text class="label blue">01</text><text x="68">Discover tools</text>
+  <text x="68" y="44" class="small">Check schemas and scope</text>
+  <text y="110" class="label blue">02</text><text x="68" y="110">Collect evidence</text>
+  <text x="68" y="154" class="small">Bind arguments and retry</text>
+  <text y="220" class="label blue">03</text><text x="68" y="220">Verify findings</text>
+  <text x="68" y="264" class="small">Apply release policy</text>
+</g>
+<path d="M1166 342H1321" stroke="#63f3ce" stroke-width="4" marker-start="url(#green)" marker-end="url(#green)"/>
+<path d="M1166 640H1321" stroke="#b6a4ff" stroke-width="4" marker-start="url(#purple)" marker-end="url(#purple)"/>
+<g text-anchor="middle"><text x="1243" y="313" class="label mint">MCP</text><text x="1243" y="389" class="code">stdio</text>
+<text x="1243" y="611" class="label lav">MCP</text><text x="1243" y="687" class="code">stdio</text></g>
+<rect x="1330" y="214" width="414" height="256" rx="24" fill="#10262e" stroke="#41897d" stroke-width="2"/>
+<use href="#server" x="1367" y="256" color="#63f3ce"/>
+<text x="1452" y="299" class="h mint">Runs</text>
+<text x="1367" y="361" class="small">Recorded observations</text>
+<text x="1367" y="418" class="code">inspect_turn</text>
+<rect x="1330" y="515" width="414" height="256" rx="24" fill="#1e223d" stroke="#75669f" stroke-width="2"/>
+<use href="#server" x="1367" y="557" color="#b6a4ff"/>
+<text x="1452" y="600" class="h lav">Specs</text>
+<text x="1367" y="662" class="small">Expected claim states</text>
+<text x="1367" y="719" class="code">expected_state</text>
+<path d="M889 772V851" stroke="#82baff" stroke-width="4" marker-end="url(#blue)"/>
+<rect x="56" y="861" width="1688" height="115" rx="22" class="card"/>
+<text x="97" y="930" class="label blue">LOCAL OUTPUTS</text>
+<text x="472" y="930" class="code">decision.json</text><path d="M800 896v44M1221 896v44" class="rule"/>
+<text x="913" y="930" class="code">brief.md</text><text x="1345" y="930" class="code">trace.jsonl</text>
+</svg>

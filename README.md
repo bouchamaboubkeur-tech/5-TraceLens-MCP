@@ -1,86 +1,107 @@
 # TraceLens MCP
 
-**Can you trust a perfect graph F1 score?** In a Synapse replay, both graph scores stayed at 1.00 while correct claim states fell from 10/12 to 8/12. TraceLens follows that discrepancy through two independent MCP servers and identifies the turns that changed.
+**A local AI agent that investigates regressions across model runs.** Qwen3 8B chooses what to investigate. Two Model Context Protocol (MCP) servers supply the evidence. Python verifies each finding and applies the release policy.
 
-[Phase 7.5 comparison](evaluation/PHASE75.md) · [Compound investigation](evaluation/demo/compound/brief.md) · [Status investigation](evaluation/demo/continuity/brief.md) · [Latency investigation](evaluation/demo/peaks/brief.md) · [Development benchmark](evaluation/RESULTS.md) · [Project roadmap](PROJECT_PLAN.md)
+[![Watch the 60-second TraceLens demo](portfolio/TraceLens-Cover.jpg)](portfolio/TraceLens-Demo.mp4)
 
-## Try it on Windows
+[Watch or download the MP4](portfolio/TraceLens-Demo.mp4?raw=true) · [Chapter guide](portfolio/README.md) · [Recorded MCP evidence](portfolio/session.json) · [Evaluation](evaluation/PHASE75.md)
 
-From this repository in PowerShell, with Python 3.12 available as `python`
+## Would you ship v3?
+
+Synapse v3 scored **1.00 on both entity and relationship F1**, just like v2. Yet the number of turns with correct claim states dropped from **10/12 to 8/12**. The graph captured the right amount, €350, but classified the budget as a fact instead of a constraint.
+
+The video is a silent, edited replay of three local investigations. Each starts with the same calls to list runs, compare metrics and locate changed failures. Watch how the question changes the next tool calls.
+
+| Question or condition | Qwen’s plan | What the host verified |
+|---|---|---|
+| Did the same new error occur twice in succession? | `new+next` | Runs and Specs disagree on the budget category at Nova turns 5 and 6. Evidence E4–E7 establishes repetition. The cause remains open. |
+| How did the slowest requests compare? | `timing` | Two calls to `slowest_turn` show a 15.72 ms increase in peak visible latency. The peaks came from different requests, so a direct slowdown remains unproven. |
+| Repeat the first question with `expected_state` hidden after discovery | `new+next` | The host still recommends **hold** based on two new failures. It marks the report partial and omits the category comparison. |
+
+**Replay all three in a terminal** with Python 3.12 from the repository root. This reads the bundled recording and needs no packages, model or credentials.
+
+```powershell
+python -X utf8 scripts/demo.py
+```
+
+## Architecture
+
+![The Python host asks Qwen for a plan, queries Runs and Specs over separate MCP stdio sessions, then verifies evidence and writes a decision, brief and trace.](portfolio/architecture.png)
+
+[Editable diagram](portfolio/architecture.svg) · [MCP host](src/tracelens/host.py) · [Planner](src/tracelens/agent.py) · [Verifier](src/tracelens/verify.py)
+
+1. **Discover capabilities.** The host starts two local server processes, checks tool schemas and reads the metric definitions from `spec://metrics/replay`.
+2. **Choose evidence.** Given the user’s question and initial observations, Qwen selects one or two goals from a constrained menu. For example, it can pair a new failure with a persistent one or request a timing comparison. Without a question, the host uses a fixed checklist.
+3. **Execute the plan.** Python binds run, case and turn identifiers to the selected tools. The investigation has a budget of eight tool attempts including retries. The default agent allows one correction for a malformed choice.
+4. **Verify and decide.** The verifier reconstructs findings from trace records. New failures or incomplete candidate coverage trigger a hold. Missing versions or incompatible fixtures yield insufficient evidence. A pass applies only to the selected comparison.
+
+| MCP server | Responsibility | Discovered tools |
+|---|---|---|
+| [Runs](src/tracelens/runs.py) | Report what happened | `list_runs`, `compare_runs`, `list_changes`, `inspect_turn`, `slowest_turn` |
+| [Specs](src/tracelens/specs.py) | Define expected claim states | `expected_state`, `find_cases` |
+
+## Does better planning improve the investigation?
+
+We scored whether the agent collected **every observation the question required**. The release policy made the correct decision on all 24 questions with both planners, so decision accuracy alone would have hidden the difference.
+
+| Model | Complete before | Complete after | Exact evidence scope after |
+|---|---:|---:|---:|
+| Qwen3 8B · Ollama | 11/24 | **22/24 (91.7%)** | 20/24 |
+| GPT-OSS 120B · Groq | 13/24 | **23/24 (95.8%)** | 23/24 |
+
+Both models went from **0/4 to 4/4** on questions requiring two claim changes. Exact scope also penalizes unnecessary evidence. Qwen used 151 tool attempts after optimization, up from 135.
+
+These 96 trials used 24 fresh synthetic questions over six related snapshots. The expanded planner could express all 24 investigations, up from 16. The gain measures the whole agent design. One unanswered Groq baseline request was retried with identical input, bringing its first-attempt score of 12/24 to 13/24.
+
+[Full comparison](evaluation/PHASE75.md) · [Every question and action](evaluation/phase75_results/QUESTIONS.md) · [Reproduction method](evaluation/PHASE75_METHOD.md) · [Earlier 30-case evaluation](evaluation/PHASE7.md) · [Rules-only control](evaluation/RESULTS.md)
+
+## Run it live
+
+Use PowerShell on Windows with Python 3.12 and Ollama running. The demo starts both MCP servers automatically. Groq is used only in evaluation.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
+ollama pull qwen3:8b
+.\.venv\Scripts\python.exe -X utf8 scripts/demo.py --live
+```
+
+Ask your own question or run the offline checklist without Ollama.
+
+```powershell
+.\run.cmd v2 v3 --ask "Show the new failure alongside the one that also existed before."
 .\run.cmd v2 v3
 .\run.cmd v3 v4
 .\run.cmd v2
 ```
 
-These three offline comparisons yield **hold**, **pass** and **insufficient evidence**. Both servers start automatically. No Synapse checkout or API key is needed. Use `--mode burst` or `--mode isolated` for the other suites.
+The three checklist examples return **hold**, **pass** and **insufficient evidence**, respectively. Add `--mode burst` or `--mode isolated` to change suites. Each `run.cmd` investigation writes `brief.md`, `decision.json` and `trace.jsonl` under `reports/`.
 
-For local inference, start Ollama and run
+[Read a compound investigation](evaluation/demo/compound/brief.md) · [Inspect consecutive failures](evaluation/demo/continuity/brief.md) · [Compare peak latency](evaluation/demo/peaks/brief.md)
 
-```powershell
-ollama pull qwen3:8b
-.\run.cmd v2 v3 --ask "Show the new failure alongside the one that also existed before."
-.\run.cmd v2 v3 --ask "Which run had the larger visible latency at its slowest turn? Compare inference times too."
-```
+<details>
+<summary>Inspect the MCP servers and run the tests</summary>
 
-Each run writes a Markdown brief, typed JSON decision and ordered JSONL evidence trace under `reports/`. Inspect a saved run without model access
-
-```powershell
-.\.venv\Scripts\python.exe -X utf8 scripts/replay.py evaluation/demo/continuity
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\ruff.exe check src tests scripts
-```
-
-## How the investigation works
-
-```mermaid
-flowchart LR
-   CLI --> H[Python host]
-   H <-->|local structured choices| Q[Qwen3 8B]
-   H <-->|MCP stdio| R[Runs]
-   H <-->|MCP stdio| S[Specs]
-   R --> A[Measurements]
-   S --> B[Expected claims]
-   H --> C[Decision and evidence trace]
-```
-
-1. The host opens two MCP sessions, discovers seven tools, checks schemas and reads the metrics resource. Three initial calls identify runs, compare metrics and locate issue changes.
-2. A fixed policy holds on new failures or incomplete candidate coverage. Missing versions or incompatible fixtures lead to insufficient evidence. Passing applies only to the selected comparison.
-3. Without a question, a checklist compares up to two new claim failures. With a question, Qwen selects one or two evidence goals from the available observations. It can compare a new discrepancy with a repaired or shared one, pair either with performance measurements, or inspect successive turns. A status action fetches both observed and expected claims. A timing action locates the slowest visible turn. The host caps the investigation at eight tool attempts including retries. The default agent allows one correction for a malformed model choice.
-4. Python computes the claim differences and cites the supporting records. The verifier reconstructs each supported finding from the trace. Qwen chooses diagnostics and cannot change the release policy.
-
-## Inspect the protocol
-
-With Node.js and the MCP Inspector CLI, run these from the repository root
+With Node.js installed, query each server directly using the MCP Inspector CLI.
 
 ```powershell
 npx -y @modelcontextprotocol/inspector --cli .venv/Scripts/python.exe src/tracelens/runs.py --method tools/list
 npx -y @modelcontextprotocol/inspector --cli .venv/Scripts/python.exe src/tracelens/specs.py --method resources/list
 ```
 
-[Runs](src/tracelens/runs.py) exposes list_runs, compare_runs, list_changes, inspect_turn and slowest_turn. [Specs](src/tracelens/specs.py) exposes expected_state, find_cases and `spec://metrics/replay`. [The integration tests](tests/test_tracelens.py) also swap in a standalone clean comparison server and confirm that an unapproved tool stays hidden.
+Print the evidence behind a saved report, run the tests and check formatting.
 
-## Evidence and limits
+```powershell
+.\.venv\Scripts\python.exe -X utf8 scripts/replay.py evaluation/demo/continuity
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\ruff.exe check src tests evaluation scripts
+.\.venv\Scripts\ruff.exe format --check src tests evaluation scripts
+```
 
-The included synthetic snapshots come from Synapse Phase 10 reports v2–v4. [The importer](scripts/import_synapse.py) checks their fixture digest and selects measurement fields. Expected states follow the original scorer's budget replacement and suggestion rules. The source reports lack a scorer revision. The four familiar conversations do not measure generalization.
+</details>
 
-## Phase 7.5 · Evidence planning
+## Scope and limitations
 
-On 24 fresh synthetic questions, Qwen3 8B improved from **11 to 22** complete investigations and GPT-OSS 120B improved from **13 to 23** with all answers collected. The previous host could express a complete answer to only 16 of those questions. The new planner can express all 24.
+The [importer](scripts/import_synapse.py) checks the fixture digest and selects measurement fields from synthetic Synapse Phase 10 reports v2–v4. The bundled examples cover four conversations. The original reports omit the scorer revision. The two servers share an OS account, so process separation alone provides no security boundary.
 
-[Read the comparison](evaluation/PHASE75.md) · [Inspect all 96 actions](evaluation/phase75_results/QUESTIONS.md) · [Reproduce the audit](evaluation/PHASE75_METHOD.md)
-
-## Phase 7 · Reserved evaluation
-
-[Read the full Qwen3 8B vs GPT-OSS 120B comparison](evaluation/PHASE7.md) · [Reproduce the measurements](evaluation/PHASE7_METHOD.md)
-
-On 30 reserved synthetic investigations, the local agent passed **25/30**. The hosted agent passed **18/30** on its first attempts and **24/30** after collecting the seven rate-limited answers. Both systems made all 30 release decisions correctly. The gap was in collecting the requested evidence and handling unavailable tools.
-
-## Development evaluation
-
-The local Qwen agent and a rules-only control both passed 30/30 development cases. On a separate set of twelve questions about the same evidence, the agent answered 10 correctly and the control answered 5. The [evaluation report](evaluation/RESULTS.md) includes the two misses, raw results, latency comparisons and reproduction commands.
-
-Phases 0–7.5 are implemented. The original Phase 3 demos remain available under evaluation/demo/status and evaluation/demo/latency for comparison. The current agent checks adjacent failures, compares timing across runs and reports partial evidence when a lookup fails. It supports the bundled Synapse schema. Both servers run under one OS account. The Groq adapter is isolated in evaluation code. Normal CLI investigations stay local.
+[Build plan through Phase 8](PROJECT_PLAN.md) · [Demo tests](tests/test_demo.py) · [Integration tests](tests/test_tracelens.py)
