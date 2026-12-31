@@ -1,11 +1,12 @@
 [project]
 name = "tracelens-mcp"
-version = "0.7.5"
+version = "0.12.0"
 requires-python = ">=3.12"
 dependencies = ["mcp>=1.12,<2", "pydantic>=2,<3", "httpx>=0.27,<1", "jsonschema>=4,<5"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+testpaths = ["tests"]
 
 [tool.ruff]
 target-version = "py312"

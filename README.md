@@ -6,6 +6,20 @@
 
 [Watch or download the MP4](portfolio/TraceLens-Demo.mp4?raw=true) · [Chapter guide](portfolio/README.md) · [Recorded MCP evidence](portfolio/session.json) · [Evaluation](evaluation/PHASE75.md)
 
+## Test your own application
+
+[Generate scenarios, run both versions and compare the answers](examples/lab/README.md) with the Phase 9–12 CLI. Connect authorized JSON endpoints, compare two prompts on local Ollama or try the included shopping and support demos.
+
+In a recorded Qwen3 8B test, both versions passed the two original routing examples. A generated variation exposed a duplicate-payment routing error in the candidate. After [installing dependencies](#run-it-live), replay the four paired checks offline.
+
+```powershell
+.\evaluate.cmd score examples/lab/ollama.json examples/lab/recording/suite.json examples/lab/recording/manifest.json
+```
+
+[Autonomous evaluation roadmap](AUTONOMOUS_UPGRADE_PLAN.md) · [Frozen cases](examples/lab/recording/suite.json) · [Observed answers](examples/lab/recording/manifest.json)
+
+The MCP investigation and release policy below currently apply to Synapse. The new evaluation CLI produces paired scores and evidence for custom apps.
+
 ## Would you ship v3?
 
 Synapse v3 scored **1.00 on both entity and relationship F1**, just like v2. Yet the number of turns with correct claim states dropped from **10/12 to 8/12**. The graph captured the right amount, €350, but classified the budget as a fact instead of a constraint.

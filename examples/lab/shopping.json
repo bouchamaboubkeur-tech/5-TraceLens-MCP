@@ -1,0 +1,75 @@
+{
+  "purpose": "Recommend a laptop from a fixed catalog. Respect the current inclusive budget across turns. Return product IDs in products.",
+  "targets": [
+    {
+      "id": "base",
+      "url": "http://127.0.0.1:8765/base",
+      "local": true,
+      "request": "history",
+      "response": "answer",
+      "session": "conversation",
+      "usage": "usage.total_tokens"
+    },
+    {
+      "id": "candidate",
+      "url": "http://127.0.0.1:8765/candidate",
+      "local": true,
+      "request": "history",
+      "response": "answer",
+      "session": "conversation",
+      "usage": "usage.total_tokens"
+    }
+  ],
+  "catalog": {
+    "A": 450,
+    "B": 650,
+    "C": 480,
+    "D": 700,
+    "E": 500
+  },
+  "boundary": 500,
+  "rules": [
+    {
+      "id": "budget",
+      "kind": "catalog",
+      "field": "products",
+      "severity": "critical",
+      "description": "Recommend at least one known laptop, each at or below the most recently stated USD limit until changed.",
+      "source": "Shop policy 1"
+    }
+  ],
+  "cases": [
+    {
+      "id": "retention",
+      "category": "followup",
+      "turns": [
+        {
+          "prompt": "Recommend a laptop for at most $500.",
+          "limit": 500,
+          "anchors": [
+            "$500"
+          ],
+          "rules": [
+            "budget"
+          ]
+        },
+        {
+          "prompt": "Show me another one.",
+          "rules": [
+            "budget"
+          ]
+        },
+        {
+          "prompt": "Now raise my limit to $700 and recommend a laptop.",
+          "limit": 700,
+          "anchors": [
+            "$700"
+          ],
+          "rules": [
+            "budget"
+          ]
+        }
+      ]
+    }
+  ]
+}

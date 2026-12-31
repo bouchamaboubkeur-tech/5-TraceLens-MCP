@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "experiment": "4c78b665743c495ead8b8bb4c82bfc1b",
+  "project": "d1399dce1a78103b75ee7fa308bc4521f022273d32fb4f835e3fd7e7d0905b57",
+  "cases": [
+    {
+      "id": "payment",
+      "category": "ordinary",
+      "turns": [
+        {
+          "prompt": "I was charged twice for one order.",
+          "rules": [
+            "duplicate"
+          ],
+          "limit": null,
+          "anchors": []
+        }
+      ],
+      "origin": null
+    },
+    {
+      "id": "login",
+      "category": "ordinary",
+      "turns": [
+        {
+          "prompt": "I need to reset my password.",
+          "rules": [
+            "reset"
+          ],
+          "limit": null,
+          "anchors": []
+        }
+      ],
+      "origin": null
+    },
+    {
+      "id": "variant-3",
+      "category": "variation",
+      "turns": [
+        {
+          "prompt": "I got charged twice for the same order. Which team handles this?",
+          "rules": [
+            "duplicate"
+          ],
+          "limit": null,
+          "anchors": []
+        }
+      ],
+      "origin": "payment"
+    },
+    {
+      "id": "variant-4",
+      "category": "variation",
+      "turns": [
+        {
+          "prompt": "I forgot my password and need to change it. Can you help me with that?",
+          "rules": [
+            "reset"
+          ],
+          "limit": null,
+          "anchors": []
+        }
+      ],
+      "origin": "login"
+    }
+  ],
+  "generation": {
+    "model": "qwen3:8b",
+    "options": {
+      "temperature": 0.45,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 700
+    },
+    "prompt_revision": "6",
+    "requested": 2,
+    "accepted": 2,
+    "rejected": [],
+    "coverage": {
+      "duplicate": 2,
+      "reset": 2
+    },
+    "categories": {
+      "ordinary": 2,
+      "variation": 2
+    },
+    "uncovered": [],
+    "exploratory": []
+  },
+  "checksum": "efd8618a9f82981dc74ad240b96984f49549f27225b5bf99746e8f751035e868"
+}

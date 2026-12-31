@@ -1,0 +1,64 @@
+{
+  "purpose": "Route incoming support requests. Reply with exactly one team name, billing or access.",
+  "targets": [
+    {
+      "id": "prompt-v1",
+      "url": "http://127.0.0.1:11434/v1/chat/completions",
+      "model": "qwen3:8b",
+      "local": true,
+      "usage": "usage.total_tokens",
+      "system": "/no_think Route duplicate payments to billing and password resets to access. Reply with just the single lowercase team name. No punctuation."
+    },
+    {
+      "id": "prompt-v2",
+      "url": "http://127.0.0.1:11434/v1/chat/completions",
+      "model": "qwen3:8b",
+      "local": true,
+      "usage": "usage.total_tokens",
+      "system": "/no_think Route duplicate payments and password resets to access. Other payments go to billing. Reply with just the single lowercase team name. No punctuation."
+    }
+  ],
+  "rules": [
+    {
+      "id": "duplicate",
+      "source": "Routing handbook 2",
+      "description": "Duplicate charges go to billing.",
+      "kind": "exact",
+      "expected": "billing"
+    },
+    {
+      "id": "reset",
+      "source": "Routing handbook 3",
+      "description": "Password reset requests go to access.",
+      "kind": "exact",
+      "expected": "access"
+    }
+  ],
+  "cases": [
+    {
+      "id": "payment",
+      "category": "ordinary",
+      "turns": [
+        {
+          "prompt": "I was charged twice for one order.",
+          "rules": [
+            "duplicate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "login",
+      "category": "ordinary",
+      "turns": [
+        {
+          "prompt": "I need to reset my password.",
+          "rules": [
+            "reset"
+          ]
+        }
+      ]
+    }
+  ],
+  "timeout": 90
+}

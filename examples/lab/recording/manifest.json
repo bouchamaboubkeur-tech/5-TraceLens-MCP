@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "run": "fe70fddf5498457d8ba34ffefece972d",
+  "experiment": "4c78b665743c495ead8b8bb4c82bfc1b",
+  "suite": "efd8618a9f82981dc74ad240b96984f49549f27225b5bf99746e8f751035e868",
+  "targets": [
+    "prompt-v1",
+    "prompt-v2"
+  ],
+  "target_digest": "5241646002804948d405b06a6d943979c38d1a9f4a9d0bc90b4aeb4cbb9952f1",
+  "state": "completed",
+  "observations": [
+    {
+      "id": "29924ecb2c1f4f0f957f15b375c1e7d8",
+      "target": "prompt-v1",
+      "case": "payment",
+      "repeat": 1,
+      "turn": 1,
+      "attempt": 1,
+      "ms": 9188.185,
+      "answer": "billing",
+      "error": null,
+      "tokens": 218,
+      "cost": 0
+    },
+    {
+      "id": "875b4a5d867344f18feb59d237158c51",
+      "target": "prompt-v2",
+      "case": "payment",
+      "repeat": 1,
+      "turn": 1,
+      "attempt": 1,
+      "ms": 2587.85,
+      "answer": "billing",
+      "error": null,
+      "tokens": 170,
+      "cost": 0
+    },
+    {
+      "id": "bf7aeb55c01543b1aa79207665b7bdfa",
+      "target": "prompt-v2",
+      "case": "login",
+      "repeat": 1,
+      "turn": 1,
+      "attempt": 1,
+      "ms": 2057.191,
+      "answer": "access",
+      "error": null,
+      "tokens": 143,
+      "cost": 0
+    },
+    {
+      "id": "ef347884c92c4030aa7879b4a26a5781",
+      "target": "prompt-v1",
+      "case": "login",
+      "repeat": 1,
+      "turn": 1,
+      "attempt": 1,
+      "ms": 2451.854,
+      "answer": "access",
+      "error": null,
+      "tokens": 158,
+      "cost": 0
+    },
+    {
+      "id": "d82113f0766e4233831d753cfd595fd4",
+      "target": "prompt-v1",
+      "case": "variant-3",
+      "repeat": 1,
+      "turn": 1,
+      "attempt": 1,
+      "ms": 2874.883,
+      "answer": "billing",
+      "error": null,
+      "tokens": 185,
+      "cost": 0
+    },
+    {
+      "id": "daa8a341ed0b47b69ee5a8e484d987f2",
+      "target": "prompt-v2",
+      "case": "variant-3",
+      "repeat": 1,
+      "turn": 1,
+      "attempt": 1,
+      "ms": 2766.912,
+      "answer": "access",
+      "error": null,
+      "tokens": 184,
+      "cost": 0
+    },
+    {
+      "id": "41a3fc6679494f008db2a9302746af62",
+      "target": "prompt-v2",
+      "case": "variant-4",
+      "repeat": 1,
+      "turn": 1,
+      "attempt": 1,
+      "ms": 1783.714,
+      "answer": "access",
+      "error": null,
+      "tokens": 143,
+      "cost": 0
+    },
+    {
+      "id": "147089ddd5a848008d6a0c92765da14d",
+      "target": "prompt-v1",
+      "case": "variant-4",
+      "repeat": 1,
+      "turn": 1,
+      "attempt": 1,
+      "ms": 2714.294,
+      "answer": "access",
+      "error": null,
+      "tokens": 180,
+      "cost": 0
+    }
+  ]
+}
