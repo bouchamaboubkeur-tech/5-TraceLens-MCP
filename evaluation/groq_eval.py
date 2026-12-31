@@ -5,6 +5,7 @@ import time
 
 import httpx
 
+from .fresh import FRESH
 from .scenarios import cases
 
 MODEL = "openai/gpt-oss-120b"
@@ -15,12 +16,16 @@ WARM = [{"role": "user", "content": "Choose ready."}]
 def payload(messages, options):
     if messages != WARM:
         packet = json.loads(messages[-1]["content"])
+        allowed = {c.question for c in cases("blind")} | {c.question for c in FRESH}
+        valid = set(packet) == {"question", "decision", "actions", "summary"}
+        if packet.get("question") in {c.question for c in FRESH}:
+            valid |= set(packet) == {"question", "actions"}
         if (
-            packet.get("question") not in {c.question for c in cases("blind")}
-            or set(packet) != {"question", "decision", "actions", "summary"}
+            packet.get("question") not in allowed
+            or not valid
             or list(options) != packet["actions"]
         ):
-            raise ValueError("Only frozen Phase 7 synthetic requests are permitted")
+            raise ValueError("Only frozen synthetic evaluations are permitted")
     return dict(
         model=MODEL,
         messages=messages,
