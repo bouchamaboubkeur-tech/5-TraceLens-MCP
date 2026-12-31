@@ -8,7 +8,7 @@ from time import perf_counter
 import httpx
 
 from ..verify import safe
-from .contract import Manifest, Observation, digest, read_field, uid
+from .contract import Manifest, Observation, digest, read_field
 
 
 def credentials(p):
@@ -85,7 +85,7 @@ def request(client, t, history, session, keys):
         return {"answer": value, "tokens": tokens}
 
 
-def execute(p, s, transport=None, save=None):
+def execute(p, s, transport=None, save=None, *, resume=None, checkpoint=None):
     s.validate_for(p)
     keys = credentials(p)
     run = Manifest(
@@ -95,7 +95,16 @@ def execute(p, s, transport=None, save=None):
         target_digest=digest([t.model_dump() for t in p.targets]),
         state="running",
     )
-    spent = Decimal(0)
+    if resume is not None:
+        from .scoring import score
+
+        score(p, s, resume)
+        run = resume
+        run.state = "running"
+    spent = sum((Decimal(str(row.cost)) for row in run.observations), Decimal(0))
+    recorded = {(r.target, r.case, r.repeat, r.turn): r for r in run.observations}
+    if checkpoint:
+        checkpoint(run)
     try:
         with httpx.Client(
             timeout=p.timeout,
@@ -114,7 +123,10 @@ def execute(p, s, transport=None, save=None):
                         else []
                         for t in targets
                     }
-                    sessions = {t.id: uid() for t in targets}
+                    sessions = {
+                        t.id: digest([run.run, case.id, rep, t.id])[:32]
+                        for t in targets
+                    }
                     blocked = set()
                     for n, turn in enumerate(case.turns, 1):
                         for t in targets:
@@ -122,6 +134,21 @@ def execute(p, s, transport=None, save=None):
                                 continue
                             history = histories[t.id]
                             history.append(dict(role="user", content=turn.prompt))
+                            previous = recorded.get((t.id, case.id, rep, n))
+                            if previous:
+                                if previous.error:
+                                    blocked.add(t.id)
+                                else:
+                                    answer = previous.answer
+                                    history.append(
+                                        dict(
+                                            role="assistant",
+                                            content=answer
+                                            if isinstance(answer, str)
+                                            else json.dumps(answer),
+                                        )
+                                    )
+                                continue
                             for attempt in range(
                                 1, 2 + (p.retries if t.retry_safe else 0)
                             ):
@@ -134,6 +161,20 @@ def execute(p, s, transport=None, save=None):
                                     run.state = "interrupted"
                                     return run
                                 spent += cost
+                                # Reserve before dispatch. An ambiguous attempt is never silently repeated.
+                                if checkpoint:
+                                    pending = Observation(
+                                        target=t.id,
+                                        case=case.id,
+                                        repeat=rep,
+                                        turn=n,
+                                        attempt=attempt,
+                                        ms=0,
+                                        cost=t.cost_per_call,
+                                        error="unconfirmed",
+                                    )
+                                    run.observations.append(pending)
+                                    checkpoint(run)
                                 start = perf_counter()
                                 try:
                                     result = request(
@@ -161,7 +202,11 @@ def execute(p, s, transport=None, save=None):
                                     cost=t.cost_per_call,
                                     **result,
                                 )
-                                run.observations.append(obs)
+                                if checkpoint:
+                                    run.observations[-1] = obs
+                                    checkpoint(run)
+                                else:
+                                    run.observations.append(obs)
                                 if not obs.error:
                                     content = (
                                         obs.answer
@@ -189,5 +234,7 @@ def execute(p, s, transport=None, save=None):
         run.state = "interrupted"
         raise
     finally:
+        if checkpoint:
+            checkpoint(run)
         if save:
             save(run)

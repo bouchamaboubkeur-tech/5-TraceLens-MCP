@@ -122,7 +122,14 @@ class Case(Record):
     origin: Id | None = None
 
 
+class Policy(Record):
+    max_new_failures: int = Field(default=0, ge=0)
+    min_pass_rate: float = Field(default=0.0, ge=0, le=1)
+    max_median_ms: Number | None = None
+
+
 class Project(Record):
+    policy: Policy = Field(default_factory=Policy)
     version: Literal[1] = 1
     purpose: Text
     targets: tuple[Target, Target]
@@ -141,7 +148,14 @@ class Project(Record):
     def fingerprint(self):
         return digest(
             self.model_dump(
-                exclude={"targets", "timeout", "max_calls", "max_cost", "retries"}
+                exclude={
+                    "policy",
+                    "targets",
+                    "timeout",
+                    "max_calls",
+                    "max_cost",
+                    "retries",
+                }
             )
         )
 

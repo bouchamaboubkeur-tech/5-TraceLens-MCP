@@ -41,6 +41,27 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     sub = cli.add_subparsers(dest="action", required=True)
     sub.add_parser("serve")
+    auto = sub.add_parser("evaluate")
+    auto.add_argument("config", type=Path)
+    auto.add_argument("--suite", type=Path)
+    auto.add_argument("--generate", type=int)
+    auto.add_argument("--rules-only", action="store_true")
+    auto.add_argument("--judge", action="store_true")
+    auto.add_argument("--follow-up", action="store_true")
+    auto.add_argument("--dry-run", action="store_true")
+    from .investigate import DEFAULT
+
+    auto.add_argument("--question", default=DEFAULT)
+    ask = sub.add_parser("ask")
+    ask.add_argument("folder", type=Path)
+    ask.add_argument("question")
+    ask.add_argument("--config", type=Path)
+    ask.add_argument("--rules-only", action="store_true")
+    replay = sub.add_parser("replay")
+    replay.add_argument("folder", type=Path)
+    resume = sub.add_parser("resume")
+    resume.add_argument("config", type=Path)
+    resume.add_argument("folder", type=Path)
     draft = sub.add_parser("draft")
     draft.add_argument("document", type=Path)
     draft.add_argument("--out", type=Path, required=True)
@@ -62,6 +83,28 @@ def main():
         if name == "run":
             cmd.add_argument("--dry-run", action="store_true")
     args = cli.parse_args()
+    if args.action in {"evaluate", "ask", "replay", "resume"}:
+        from . import workflow
+
+        values = vars(args).copy()
+        action = values.pop("action")
+        if action == "ask":
+            report = workflow.ask(**values)
+            print(report["planner"], report["goals"])
+            print(*report["facts"], *report["gaps"], sep="\n")
+        elif action == "replay":
+            try:
+                result = workflow.replay(**values)
+            except (ValueError, KeyError, OSError, TypeError):
+                raise SystemExit(
+                    "INSUFFICIENT EVIDENCE — failed run integrity check"
+                ) from None
+            print(json.dumps(result, indent=2))
+        else:
+            folder = workflow.evaluate(**values)
+            if folder:
+                print((folder / "brief.md").read_text(encoding="utf8"))
+        return
     if args.action == "draft":
         return write(args.out, extract(args.document.read_text(encoding="utf-8-sig")))
     if args.action == "serve":
@@ -106,6 +149,10 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except KeyboardInterrupt:
+        raise SystemExit(
+            "Cancelled. Resume only from a saved execution checkpoint."
+        ) from None
     except (ValidationError, jsonschema.SchemaError) as exc:
         if isinstance(exc, ValidationError):
             for issue in exc.errors(include_input=False, include_context=False):

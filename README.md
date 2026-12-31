@@ -8,7 +8,15 @@
 
 ## Test your own application
 
-[Generate scenarios, run both versions and compare the answers](examples/lab/README.md) with the Phase 9–12 CLI. Connect authorized JSON endpoints, compare two prompts on local Ollama or try the included shopping and support demos.
+[Run an autonomous evaluation](examples/lab/AUTONOMOUS.md) against two authorized JSON endpoints. TraceLens generates a shared test suite, executes both versions, grades each pair and investigates the results through two scoped MCP servers. The final brief cites verified observations and records what remains unknown.
+
+With [dependencies installed](#run-it-live) and Qwen3 8B running in Ollama, try two versions of a support routing prompt.
+
+```powershell
+.\evaluate.cmd evaluate examples/lab/ollama.json --follow-up
+```
+
+[Connect a custom application](examples/lab/README.md#connect-your-application) · [Try a no-model demo](examples/lab/AUTONOMOUS.md#no-model-shopping-demo)
 
 In a recorded Qwen3 8B test, both versions passed the two original routing examples. A generated variation exposed a duplicate-payment routing error in the candidate. After [installing dependencies](#run-it-live), replay the four paired checks offline.
 
@@ -18,7 +26,7 @@ In a recorded Qwen3 8B test, both versions passed the two original routing examp
 
 [Autonomous evaluation roadmap](AUTONOMOUS_UPGRADE_PLAN.md) · [Frozen cases](examples/lab/recording/suite.json) · [Observed answers](examples/lab/recording/manifest.json)
 
-The MCP investigation and release policy below currently apply to Synapse. The new evaluation CLI produces paired scores and evidence for custom apps.
+The original Synapse demo below uses a separate seven-tool catalog. The application evaluator discovers five run-specific tools and supports offline decision replay.
 
 ## Would you ship v3?
 

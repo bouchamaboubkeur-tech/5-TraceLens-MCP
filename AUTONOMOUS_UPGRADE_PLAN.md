@@ -1,6 +1,6 @@
 # TraceLens MCP · Autonomous evaluation roadmap
 
-**Status — Phases 9–12 implemented in the [evaluation CLI](examples/lab/README.md). Phases 13–18 remain planned.** This is a separate continuation of the [original plan](PROJECT_PLAN.md) after Phase 8. The optional viewer previously penciled in for Phase 9 moves to the end of this roadmap. The [existing CLI](README.md) continues to investigate recorded Synapse results.
+**Status — Phases 9–14 implemented in the [autonomous CLI](examples/lab/AUTONOMOUS.md). Phases 15–18 remain planned.** This is a separate continuation of the [original plan](PROJECT_PLAN.md) after Phase 8. The optional viewer previously penciled in for Phase 9 moves to the end of this roadmap. The [existing CLI](README.md) continues to investigate recorded Synapse results.
 
 ## What a developer should be able to do
 
@@ -30,7 +30,7 @@ These are example outcomes, not measured results. If the owner supplies only “
 
 ## Intended CLI experience
 
-Proposed commands, unavailable in the current release. Start with a local sample that needs no API keys. The first command creates a configuration template. The dry run shows coverage, targets, maximum calls, estimated cost when known and any missing inputs.
+Original design sketch. See the [implemented commands](examples/lab/AUTONOMOUS.md) for current JSON configuration, positional run folders and optional retesting. Start with a local sample that needs no API keys. The first command creates a configuration template. The dry run shows coverage, targets, maximum calls, estimated cost when known and any missing inputs.
 
 ```powershell
 tracelens init --example shopping
@@ -191,4 +191,4 @@ Add a small local viewer only if it helps users compare responses, inspect evide
 | Phase 16 | Inspect how reliably the workflow detects regressions on unseen examples |
 | Phase 17 | Install it and evaluate a supported application using the published guide |
 
-**Next development task** — connect frozen suites, paired observations and scores to the scoped MCP investigation tools in Phase 13.
+**Next development task** — measure reliability against independently labeled applications in Phase 15.

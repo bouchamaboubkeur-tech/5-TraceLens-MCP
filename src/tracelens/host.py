@@ -53,14 +53,15 @@ class Host:
 
 
 @asynccontextmanager
-async def connect(modules=None):
+async def connect(modules=None, *, allowed=None, arguments=None):
+    tools = ALLOWED if allowed is None else allowed
     host = Host()
     async with AsyncExitStack() as stack:
-        for label in ALLOWED:
+        for label in tools:
             module = (modules or {}).get(label, "tracelens." + label)
             params = StdioServerParameters(
                 command=sys.executable,
-                args=["-m", module],
+                args=["-m", module, *(arguments or {}).get(label, [])],
                 cwd=str(Path(__file__).resolve().parents[1]),
             )
             streams = await stack.enter_async_context(stdio_client(params))
@@ -73,12 +74,12 @@ async def connect(modules=None):
             while True:
                 page = await session.list_tools(cursor=cursor)
                 for tool in page.tools:
-                    if tool.name in ALLOWED[label]:
+                    if tool.name in tools[label]:
                         host.catalog[label + "__" + tool.name] = (session, tool)
                 cursor = page.nextCursor
                 if not cursor:
                     break
-            if label == "specs":
+            if label == "specs" and allowed is None:
                 if not info.capabilities.resources:
                     raise RuntimeError("Missing metrics resource")
                 resource = await session.read_resource("spec://metrics/replay")

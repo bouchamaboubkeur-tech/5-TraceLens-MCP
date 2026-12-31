@@ -1,6 +1,6 @@
 # Test two versions of an AI application
 
-TraceLens now generates test conversations, sends the same user turns to two HTTP applications and compares their answers against developer-supplied requirements. This is the Phase 9–12 CLI. MCP investigation of these new recordings and a general release decision are scheduled for Phases 13–14. The existing Synapse investigator remains available through `run.cmd`.
+TraceLens now generates test conversations, sends the same user turns to two HTTP applications and compares their answers against developer-supplied requirements. Use the [autonomous workflow](AUTONOMOUS.md) for a single command with MCP investigation and a release decision. This guide also covers the individual steps. The existing Synapse investigator remains available through `run.cmd`.
 
 ## Start with a real result
 
