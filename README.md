@@ -28,6 +28,12 @@ In a recorded Qwen3 8B test, both versions passed the two original routing examp
 
 The original Synapse demo below uses a separate seven-tool catalog. The application evaluator discovers five run-specific tools and supports offline decision replay.
 
+## Agent reliability · Phase 15
+
+The optimized local workflow detected **15/15 seeded defect trials**, up from **12/15**. It gathered the requested evidence in 27/27 development trials, up from 3/27. The benchmark deliberately stresses two-part requests and includes repeated cases. On 12 separate indirect questions, exact plan selection fell from 6 to 5 as the agent sometimes requested extra checks.
+
+[Read the comparison, costs and limitations](evaluation/PHASE15.md) · [Inspect the measured results](evaluation/phase15_results/summary.json)
+
 ## Would you ship v3?
 
 Synapse v3 scored **1.00 on both entity and relationship F1**, just like v2. Yet the number of turns with correct claim states dropped from **10/12 to 8/12**. The graph captured the right amount, €350, but classified the budget as a fact instead of a constraint.

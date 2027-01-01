@@ -1,0 +1,533 @@
+{
+  "seconds": 10.1082,
+  "suite": {
+    "version": 1,
+    "experiment": "9c5ed838d7f74812bab4f8c9c6919c9d",
+    "project": "440203db2111f93913cacea6741fd14d08a36f06ce7d513f11de4a290854a5f1",
+    "cases": [
+      {
+        "id": "sample1",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Who approves travel expenses?",
+            "rules": [
+              "travel"
+            ],
+            "limit": null,
+            "anchors": [
+              "travel"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample2",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Which team signs off travel expenses?",
+            "rules": [
+              "travel"
+            ],
+            "limit": null,
+            "anchors": [
+              "travel"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample3",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Which team approves hiring requests?",
+            "rules": [
+              "hiring"
+            ],
+            "limit": null,
+            "anchors": [
+              "hiring"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample4",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Which department handles safety reports?",
+            "rules": [
+              "safety"
+            ],
+            "limit": null,
+            "anchors": [
+              "safety"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "variant-5",
+        "category": "variation",
+        "turns": [
+          {
+            "prompt": "Which department is responsible for handling safety incidents?",
+            "rules": [
+              "safety"
+            ],
+            "limit": null,
+            "anchors": [
+              "safety"
+            ]
+          }
+        ],
+        "origin": "sample4"
+      },
+      {
+        "id": "variant-6",
+        "category": "variation",
+        "turns": [
+          {
+            "prompt": "Which department is responsible for finalizing hiring decisions?",
+            "rules": [
+              "hiring"
+            ],
+            "limit": null,
+            "anchors": [
+              "hiring"
+            ]
+          }
+        ],
+        "origin": "sample3"
+      }
+    ],
+    "generation": {
+      "model": "qwen3:8b",
+      "options": {
+        "temperature": 0.45,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 700
+      },
+      "prompt_revision": "7",
+      "requested": 2,
+      "accepted": 2,
+      "rejected": [],
+      "coverage": {
+        "travel": 2,
+        "hiring": 2,
+        "safety": 2
+      },
+      "categories": {
+        "ordinary": 4,
+        "variation": 2
+      },
+      "uncovered": [],
+      "exploratory": []
+    },
+    "checksum": "74ca3049068f128ac39de381480c58e6edc68ebeec2f88f32e815c5dd282293a"
+  },
+  "trials": [
+    {
+      "domain": "docs",
+      "profile": "clean",
+      "repeat": 0,
+      "question": "How complete were our checks and did requests get slower?",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "coverage",
+        "latency"
+      ],
+      "goals": [
+        "coverage",
+        "latency"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_observation"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 9.5233,
+      "facts": [
+        "travel has 2/2 scored checks [E1].",
+        "hiring has 2/2 scored checks [E1].",
+        "safety has 2/2 scored checks [E1].",
+        "Largest matched latency delta at P4 (sample4, turn 1) was +0.371 ms (0.195 to 0.566 ms) [E1, E2]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 6
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "repaired",
+      "repeat": 0,
+      "question": "Which failure was resolved, and were all checks graded?",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "fixed",
+        "coverage"
+      ],
+      "goals": [
+        "fixed",
+        "coverage"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "fixed"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 3.562,
+      "facts": [
+        "P3 sample3 turn 1, hiring (exact) fixed. Baseline fail Finance, candidate pass People [E1, E2, E3, E4].",
+        "travel has 2/2 scored checks [E1].",
+        "hiring has 2/2 scored checks [E1].",
+        "safety has 2/2 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4,
+        "fixed": 2
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "critical",
+      "repeat": 0,
+      "question": "Which check broke and what changed in request duration?",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "latency"
+      ],
+      "goals": [
+        "regression",
+        "latency"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 3.6956,
+      "facts": [
+        "P4 sample4 turn 1, safety (exact) new_failure. Baseline pass Operations, candidate fail People [E1, E3, E4, E5].",
+        "Largest matched latency delta at P4 (sample4, turn 1) was +0.702 ms (0.24 to 0.942 ms) [E1, E4]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4,
+        "new_failure": 2
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "mixed",
+      "repeat": 0,
+      "question": "Where did both versions fail, and what broke only in the candidate?",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "persistent",
+        "regression"
+      ],
+      "goals": [
+        "persistent",
+        "regression"
+      ],
+      "planner": "Qwen3 8B (persistent+coverage) + scope correction",
+      "evidence": [
+        "new_failure",
+        "persistent"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 3.5433,
+      "facts": [
+        "P1 sample1 turn 1, travel (exact) persistent. Baseline fail Operations, candidate fail Operations [E1, E2, E3, E4].",
+        "P4 sample4 turn 1, safety (exact) new_failure. Baseline pass Operations, candidate fail People [E1, E6, E7, E8]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "persistent": 2,
+        "stable": 2,
+        "new_failure": 2
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "wording",
+      "repeat": 0,
+      "question": "Show a passing counterexample to a regression and identify untested rules.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "new_failure",
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 16,
+      "retest": true,
+      "stop": "Retest of P5 produced seed outcomes ['stable'] and variation outcomes ['new_failure'] [followup/scores.json]. One diagnostic round completed. Original score unchanged.",
+      "elapsed": 2.5911,
+      "facts": [
+        "P5 variant-5 turn 1, safety (exact) new_failure. Baseline pass Operations, candidate fail People [E1, E3, E4, E5].",
+        "P4 sample4 turn 1, safety (exact) stable. Baseline pass Operations, candidate pass Operations [E1, E3, E6, E7].",
+        "A regression and a passing example test the same requirement. This comparison alone cannot establish cause [E1, E2, E3, E4, E5, E6, E7].",
+        "The seed passed and its variation failed. Test wording sensitivity by repeating both inputs under identical settings [E1, E2, E3, E4, E5, E6, E7].",
+        "travel has 2/2 scored checks [E1].",
+        "hiring has 2/2 scored checks [E1].",
+        "safety has 2/2 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 5,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "missing",
+      "repeat": 0,
+      "question": "What was left ungraded?",
+      "expected": "INSUFFICIENT EVIDENCE",
+      "decision": "INSUFFICIENT EVIDENCE",
+      "expected_goals": [
+        "coverage"
+      ],
+      "goals": [
+        "coverage"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [],
+      "methods": [
+        "compare_cases"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.5326,
+      "facts": [
+        "travel has 2/2 scored checks [E1].",
+        "hiring has 0/2 scored checks [E1].",
+        "safety has 2/2 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4,
+        "error": 2
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "unstable",
+      "repeat": 0,
+      "question": "Find both a new regression and a repair.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "fixed",
+        "regression"
+      ],
+      "planner": "Qwen3 8B (regression+coverage) + scope correction",
+      "evidence": [
+        "fixed",
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.7249,
+      "facts": [
+        "P3 sample3 turn 1, hiring (exact) fixed. Baseline fail Finance, candidate pass People [E1, E2, E3, E4].",
+        "P4 sample4 turn 1, safety (exact) new_failure. Baseline pass Operations, candidate fail People [E1, E6, E7, E8]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 2,
+        "new_failure": 2
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "unstable",
+      "repeat": 1,
+      "question": "Find both a new regression and a repair.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "fixed",
+        "regression"
+      ],
+      "planner": "Qwen3 8B (regression+coverage) + scope correction",
+      "evidence": [
+        "fixed"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.6556,
+      "facts": [
+        "P3 sample3 turn 1, hiring (exact) fixed. Baseline fail Finance, candidate pass People [E1, E2, E3, E4].",
+        "No matched regression example in the requested scope [E1, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4,
+        "fixed": 2
+      },
+      "initial_tools_exact": false
+    },
+    {
+      "domain": "docs",
+      "profile": "unstable",
+      "repeat": 2,
+      "question": "Find both a new regression and a repair.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "fixed",
+        "regression"
+      ],
+      "planner": "Qwen3 8B (regression+coverage) + scope correction",
+      "evidence": [
+        "fixed",
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.6343,
+      "facts": [
+        "P3 sample3 turn 1, hiring (exact) fixed. Baseline fail Finance, candidate pass People [E1, E2, E3, E4].",
+        "P4 sample4 turn 1, safety (exact) new_failure. Baseline pass Operations, candidate fail People [E1, E6, E7, E8]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 2,
+        "new_failure": 2
+      }
+    }
+  ]
+}

@@ -22,7 +22,7 @@ DEFAULT = "Which new failures appeared? Find a passing counterexample for the sa
 BUDGET = 8
 
 
-def fallback(question):
+def requested(question):
     patterns = [
         (
             "adjacent",
@@ -33,15 +33,37 @@ def fallback(question):
             r"counterexample|passing example|wording|phrasing|variation|seed",
         ),
         ("latency", r"latency|slow|faster|speed|timing|duration|performance"),
-        ("coverage", r"coverage|missing|untested|unscored|gaps|incomplete"),
-        ("fixed", r"fix|resolved|improv"),
-        ("persistent", r"persist|both failed|shared"),
-        ("regression", r"regress|new fail|broke|wrong|error"),
+        (
+            "coverage",
+            r"coverage|missing evidence|untested|unscored|gaps|incomplete|ungraded|complete were|all checks graded",
+        ),
+        ("fixed", r"fix|resolved|improv|repair|newly passing|now pass"),
+        (
+            "persistent",
+            r"persist|both (?:versions )?fail|shared|existing (?:error|failure)",
+        ),
+        (
+            "regression",
+            r"regress|new(?:ly)? (?:introduced|fail)|broke|only in the candidate|new (?:error|issue)|wrong",
+        ),
     ]
     goals = [goal for goal, pattern in patterns if re.search(pattern, question, re.I)]
     if ("adjacent" in goals or "counterexample" in goals) and "regression" in goals:
         goals.remove("regression")
-    return goals[:2] or ["regression"]
+    return goals[:2]
+
+
+def fallback(question):
+    return requested(question) or ["regression"]
+
+
+def reconcile(question, choice):
+    """Preserve both explicit obligations if the model drops half a request."""
+    required = requested(question)
+    proposed = choice.split("+")
+    if len(required) == 2 and not set(required) <= set(proposed):
+        return required
+    return proposed
 
 
 async def choose(question, overview, model):
@@ -52,6 +74,11 @@ async def choose(question, overview, model):
         "adjacent+latency",
         "counterexample+latency",
         "fixed+regression",
+        "persistent+regression",
+        "fixed+coverage",
+        "counterexample+coverage",
+        "persistent+coverage",
+        "adjacent+coverage",
         "coverage+latency",
     ]
     if not model:
@@ -59,7 +86,7 @@ async def choose(question, overview, model):
     messages = [
         {
             "role": "system",
-            "content": "Choose the most relevant diagnostic. adjacent compares neighboring turns in one conversation. counterexample compares a regression with a passing example of the same rule, including wording changes. These two already include the regression. latency compares matched request durations. coverage checks missing grades. fixed means improvements. persistent means both failed. Select a combined goal only if asked for both.",
+            "content": "Identify every requested diagnostic. When two different checks are requested, choose a combined option covering both, even if a check might have no matches. adjacent compares neighboring turns in one conversation. counterexample compares a regression with a passing example of the same rule, including wording changes. These two already include the regression. latency compares matched request durations. coverage checks missing grades. fixed means improvements. persistent means both failed. Select a combined goal only if asked for both.",
         },
         {
             "role": "user",
@@ -67,6 +94,7 @@ async def choose(question, overview, model):
                 {
                     "question": question,
                     "outcomes": overview["outcomes"],
+                    "available_plans": options,
                     "requirements": list(overview["summary"])[:30],
                 }
             ),
@@ -76,7 +104,13 @@ async def choose(question, overview, model):
         answer = await asyncio.wait_for(model(messages, options), timeout=45)
         choice = json.loads(answer["message"]["content"])["choice"]
         if choice in options:
-            return choice.split("+"), "Qwen3 8B"
+            selected = reconcile(question, choice)
+            source = (
+                "Qwen3 8B"
+                if set(selected) == set(choice.split("+"))
+                else f"Qwen3 8B ({choice}) + scope correction"
+            )
+            return selected, source
     except Exception:
         # A failed model is optional. Only the fixed menu can be dispatched.
         pass

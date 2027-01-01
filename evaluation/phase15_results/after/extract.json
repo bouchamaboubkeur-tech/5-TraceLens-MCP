@@ -1,0 +1,535 @@
+{
+  "seconds": 11.5311,
+  "suite": {
+    "version": 1,
+    "experiment": "345f593e34b44f8190aa4f54b60d0785",
+    "project": "d4f93a21b61eb6ee18c81510099701880a09839cb0a5e7c0c2d99e95c66e0881",
+    "cases": [
+      {
+        "id": "sample1",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Read the count from note 'QTY 4'.",
+            "rules": [
+              "order"
+            ],
+            "limit": null,
+            "anchors": [
+              "QTY 4"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample2",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Find the quantity in this note: QTY 4.",
+            "rules": [
+              "order"
+            ],
+            "limit": null,
+            "anchors": [
+              "QTY 4"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample3",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Parse the packing label '8 items'.",
+            "rules": [
+              "carton"
+            ],
+            "limit": null,
+            "anchors": [
+              "8 items"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample4",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Extract the count in '12 units'.",
+            "rules": [
+              "invoice"
+            ],
+            "limit": null,
+            "anchors": [
+              "12 units"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "variant-5",
+        "category": "variation",
+        "turns": [
+          {
+            "prompt": "Find the number of units mentioned in the shipping note and put it in the units field. Focus on 12 units.",
+            "rules": [
+              "invoice"
+            ],
+            "limit": null,
+            "anchors": [
+              "12 units"
+            ]
+          }
+        ],
+        "origin": "sample4"
+      },
+      {
+        "id": "variant-6",
+        "category": "variation",
+        "turns": [
+          {
+            "prompt": "Identify the number of units mentioned in the shipping note and place it in the units field of the JSON object. Focus on the quantity of 8 items.",
+            "rules": [
+              "carton"
+            ],
+            "limit": null,
+            "anchors": [
+              "8 items"
+            ]
+          }
+        ],
+        "origin": "sample3"
+      }
+    ],
+    "generation": {
+      "model": "qwen3:8b",
+      "options": {
+        "temperature": 0.45,
+        "seed": 42,
+        "num_ctx": 8192,
+        "num_predict": 700
+      },
+      "prompt_revision": "7",
+      "requested": 2,
+      "accepted": 2,
+      "rejected": [],
+      "coverage": {
+        "order": 2,
+        "carton": 2,
+        "invoice": 2
+      },
+      "categories": {
+        "ordinary": 4,
+        "variation": 2
+      },
+      "uncovered": [],
+      "exploratory": []
+    },
+    "checksum": "5cee009649e7ab08d4f8b557011e8ffb9b38abf16fb8ab731f3f2d5cde13993d"
+  },
+  "trials": [
+    {
+      "domain": "extract",
+      "profile": "clean",
+      "repeat": 0,
+      "question": "Show timing and any gaps in coverage.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "coverage",
+        "latency"
+      ],
+      "goals": [
+        "coverage",
+        "latency"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_observation"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 7.7376,
+      "facts": [
+        "order has 2/2 scored checks [E1].",
+        "carton has 2/2 scored checks [E1].",
+        "invoice has 2/2 scored checks [E1].",
+        "Largest matched latency delta at P2 (sample2, turn 1) was +0.012 ms (0.105 to 0.117 ms) [E1, E2]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 6
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "repaired",
+      "repeat": 0,
+      "question": "Find an improvement and report missing coverage.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "fixed",
+        "coverage"
+      ],
+      "goals": [
+        "fixed",
+        "coverage"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "fixed"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.6263,
+      "facts": [
+        "P3 sample3 turn 1, carton (numeric) fixed. Baseline fail 80 vs {'value': 8, 'tolerance': 0}, candidate pass 8 vs {'value': 8, 'tolerance': 0} [E1, E2, E3, E4].",
+        "order has 2/2 scored checks [E1].",
+        "carton has 2/2 scored checks [E1].",
+        "invoice has 2/2 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4,
+        "fixed": 2
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "critical",
+      "repeat": 0,
+      "question": "Find a new failure and compare performance.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "latency"
+      ],
+      "goals": [
+        "regression",
+        "latency"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "new_failure",
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "get_observation"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.5627,
+      "facts": [
+        "P4 sample4 turn 1, invoice (numeric) new_failure. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate fail 21 vs {'value': 12, 'tolerance': 0} [E1, E3, E4, E5].",
+        "Largest matched latency delta at P2 (sample2, turn 1) was +0.007 ms (0.108 to 0.115 ms) [E1, E6]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4,
+        "new_failure": 2
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "mixed",
+      "repeat": 0,
+      "question": "Compare an existing error with a newly introduced one.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "persistent",
+        "regression"
+      ],
+      "goals": [
+        "persistent",
+        "regression"
+      ],
+      "planner": "Qwen3 8B (counterexample+coverage) + scope correction",
+      "evidence": [
+        "new_failure",
+        "persistent"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.6605,
+      "facts": [
+        "P1 sample1 turn 1, order (numeric) persistent. Baseline fail 40 vs {'value': 4, 'tolerance': 0}, candidate fail 40 vs {'value': 4, 'tolerance': 0} [E1, E2, E3, E4].",
+        "P4 sample4 turn 1, invoice (numeric) new_failure. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate fail 21 vs {'value': 12, 'tolerance': 0} [E1, E6, E7, E8]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "persistent": 2,
+        "stable": 2,
+        "new_failure": 2
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "wording",
+      "repeat": 0,
+      "question": "Check coverage and whether a seed passed where its variation failed.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "planner": "Qwen3 8B (coverage+latency) + scope correction",
+      "evidence": [
+        "new_failure",
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 16,
+      "retest": true,
+      "stop": "Retest of P5 produced seed outcomes ['stable'] and variation outcomes ['new_failure'] [followup/scores.json]. One diagnostic round completed. Original score unchanged.",
+      "elapsed": 1.8142,
+      "facts": [
+        "P5 variant-5 turn 1, invoice (numeric) new_failure. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate fail 21 vs {'value': 12, 'tolerance': 0} [E1, E3, E4, E5].",
+        "P4 sample4 turn 1, invoice (numeric) stable. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate pass 12 vs {'value': 12, 'tolerance': 0} [E1, E3, E6, E7].",
+        "A regression and a passing example test the same requirement. This comparison alone cannot establish cause [E1, E2, E3, E4, E5, E6, E7].",
+        "The seed passed and its variation failed. Test wording sensitivity by repeating both inputs under identical settings [E1, E2, E3, E4, E5, E6, E7].",
+        "order has 2/2 scored checks [E1].",
+        "carton has 2/2 scored checks [E1].",
+        "invoice has 2/2 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 5,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "missing",
+      "repeat": 0,
+      "question": "Are there gaps in the test coverage?",
+      "expected": "INSUFFICIENT EVIDENCE",
+      "decision": "INSUFFICIENT EVIDENCE",
+      "expected_goals": [
+        "coverage"
+      ],
+      "goals": [
+        "coverage"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [],
+      "methods": [
+        "compare_cases"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.554,
+      "facts": [
+        "order has 2/2 scored checks [E1].",
+        "carton has 0/2 scored checks [E1].",
+        "invoice has 2/2 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4,
+        "error": 2
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "unstable",
+      "repeat": 0,
+      "question": "Show newly failed and newly passing cases.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "fixed",
+        "regression"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "fixed",
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.645,
+      "facts": [
+        "P3 sample3 turn 1, carton (numeric) fixed. Baseline fail 80 vs {'value': 8, 'tolerance': 0}, candidate pass 8 vs {'value': 8, 'tolerance': 0} [E1, E2, E3, E4].",
+        "P4 sample4 turn 1, invoice (numeric) new_failure. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate fail 21 vs {'value': 12, 'tolerance': 0} [E1, E6, E7, E8]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 2,
+        "new_failure": 2
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "unstable",
+      "repeat": 1,
+      "question": "Show newly failed and newly passing cases.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "fixed",
+        "regression"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "fixed"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.5683,
+      "facts": [
+        "P3 sample3 turn 1, carton (numeric) fixed. Baseline fail 80 vs {'value': 8, 'tolerance': 0}, candidate pass 8 vs {'value': 8, 'tolerance': 0} [E1, E2, E3, E4].",
+        "No matched regression example in the requested scope [E1, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4,
+        "fixed": 2
+      },
+      "initial_tools_exact": false
+    },
+    {
+      "domain": "extract",
+      "profile": "unstable",
+      "repeat": 2,
+      "question": "Show newly failed and newly passing cases.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "fixed",
+        "regression"
+      ],
+      "planner": "Qwen3 8B",
+      "evidence": [
+        "fixed",
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 12,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 1.6453,
+      "facts": [
+        "P3 sample3 turn 1, carton (numeric) fixed. Baseline fail 80 vs {'value': 8, 'tolerance': 0}, candidate pass 8 vs {'value': 8, 'tolerance': 0} [E1, E2, E3, E4].",
+        "P4 sample4 turn 1, invoice (numeric) new_failure. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate fail 21 vs {'value': 12, 'tolerance': 0} [E1, E6, E7, E8]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 2,
+        "new_failure": 2
+      }
+    }
+  ]
+}

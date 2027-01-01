@@ -1,0 +1,78 @@
+{
+  "checklist": {
+    "complete": 13,
+    "correct": 24,
+    "goal_match": 16,
+    "exact_tools": 21,
+    "app_calls": 216,
+    "mcp_calls": 108,
+    "retests": 0,
+    "defects": 12,
+    "false_pass": 3,
+    "false_alarm": 0,
+    "generation_s": 0.0,
+    "median_s": 2.694,
+    "total_s": 72.56,
+    "covered": 9,
+    "varied": 0,
+    "duplicates": 0,
+    "generated": 0,
+    "scope_corrections": 0
+  },
+  "before": {
+    "complete": 3,
+    "correct": 24,
+    "goal_match": 3,
+    "exact_tools": 12,
+    "app_calls": 324,
+    "mcp_calls": 85,
+    "retests": 0,
+    "defects": 12,
+    "false_pass": 3,
+    "false_alarm": 0,
+    "generation_s": 32.08,
+    "median_s": 3.1586,
+    "total_s": 125.54,
+    "covered": 9,
+    "varied": 3,
+    "duplicates": 0,
+    "generated": 6,
+    "scope_corrections": 0,
+    "grade_matches": 24,
+    "inclusive_language": 6,
+    "language": {
+      "rules": 1,
+      "qwen": 6
+    }
+  },
+  "after": {
+    "complete": 27,
+    "correct": 27,
+    "goal_match": 27,
+    "exact_tools": 27,
+    "app_calls": 336,
+    "mcp_calls": 146,
+    "retests": 3,
+    "defects": 15,
+    "false_pass": 0,
+    "false_alarm": 0,
+    "generation_s": 31.53,
+    "median_s": 1.645,
+    "total_s": 101.56,
+    "covered": 9,
+    "varied": 6,
+    "duplicates": 0,
+    "generated": 6,
+    "scope_corrections": 6,
+    "grade_matches": 24,
+    "inclusive_language": 9,
+    "language": {
+      "rules": 1,
+      "qwen": 5
+    }
+  },
+  "paired": {
+    "(False, True)": 24,
+    "(True, True)": 3
+  }
+}

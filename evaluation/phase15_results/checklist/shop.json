@@ -1,0 +1,483 @@
+{
+  "seconds": 0.0013,
+  "suite": {
+    "version": 1,
+    "experiment": "7b147e29ace1432c9ce32e7c8e9e2121",
+    "project": "86ad9421e36072b54df3c70e436d6cea9ed8b8b0de9dc03c8ba62a97298802e6",
+    "cases": [
+      {
+        "id": "sample1",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "What does the Iris lamp cost?",
+            "rules": [
+              "lamp"
+            ],
+            "limit": null,
+            "anchors": [
+              "Iris"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample2",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Can you tell me the price of the Iris lamp?",
+            "rules": [
+              "lamp"
+            ],
+            "limit": null,
+            "anchors": [
+              "Iris"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample3",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Quote the Luna desk chair price.",
+            "rules": [
+              "chair"
+            ],
+            "limit": null,
+            "anchors": [
+              "Luna"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample4",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "How much would I pay for the Pine desk?",
+            "rules": [
+              "desk"
+            ],
+            "limit": null,
+            "anchors": [
+              "Pine"
+            ]
+          }
+        ],
+        "origin": null
+      }
+    ],
+    "generation": {
+      "model": null,
+      "options": {},
+      "prompt_revision": "6",
+      "requested": 0,
+      "accepted": 0,
+      "rejected": [],
+      "coverage": {
+        "lamp": 2,
+        "chair": 1,
+        "desk": 1
+      },
+      "categories": {
+        "ordinary": 4
+      },
+      "uncovered": [],
+      "exploratory": []
+    },
+    "checksum": "e39506a4df710fb8dab6954d6391911e591596621c32adbb0e29274b34b5af14"
+  },
+  "trials": [
+    {
+      "domain": "shop",
+      "profile": "clean",
+      "repeat": 0,
+      "question": "Check test coverage and latency.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "coverage",
+        "latency"
+      ],
+      "goals": [
+        "latency",
+        "coverage"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_observation"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.6859,
+      "facts": [
+        "Largest matched latency delta at P3 (sample3, turn 1) was +0.125 ms (0.488 to 0.613 ms) [E1, E2].",
+        "lamp has 2/2 scored checks [E1].",
+        "chair has 1/1 scored checks [E1].",
+        "desk has 1/1 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4
+      }
+    },
+    {
+      "domain": "shop",
+      "profile": "repaired",
+      "repeat": 0,
+      "question": "Show a fixed case and check coverage.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "fixed",
+        "coverage"
+      ],
+      "goals": [
+        "coverage",
+        "fixed"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "fixed"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.4505,
+      "facts": [
+        "lamp has 2/2 scored checks [E1].",
+        "chair has 1/1 scored checks [E1].",
+        "desk has 1/1 scored checks [E1].",
+        "P3 sample3 turn 1, chair (numeric) fixed. Baseline fail 98 vs {'value': 89, 'tolerance': 0}, candidate pass 89 vs {'value': 89, 'tolerance': 0} [E1, E2, E3, E4]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "fixed": 1
+      }
+    },
+    {
+      "domain": "shop",
+      "profile": "critical",
+      "repeat": 0,
+      "question": "Show a new regression and the largest latency change.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "latency"
+      ],
+      "goals": [
+        "latency",
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure",
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_observation",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.1805,
+      "facts": [
+        "Largest matched latency delta at P2 (sample2, turn 1) was +0.021 ms (0.173 to 0.194 ms) [E1, E2].",
+        "P4 sample4 turn 1, desk (numeric) new_failure. Baseline pass 240 vs {'value': 240, 'tolerance': 0}, candidate fail 420 vs {'value': 240, 'tolerance': 0} [E1, E4, E5, E6]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "shop",
+      "profile": "mixed",
+      "repeat": 0,
+      "question": "Show a persistent failure alongside a new regression.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "persistent",
+        "regression"
+      ],
+      "goals": [
+        "persistent",
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure",
+        "persistent"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.6371,
+      "facts": [
+        "P1 sample1 turn 1, lamp (numeric) persistent. Baseline fail 25 vs {'value': 19, 'tolerance': 0}, candidate fail 25 vs {'value': 19, 'tolerance': 0} [E1, E2, E3, E4].",
+        "P4 sample4 turn 1, desk (numeric) new_failure. Baseline pass 240 vs {'value': 240, 'tolerance': 0}, candidate fail 420 vs {'value': 240, 'tolerance': 0} [E1, E6, E7, E8]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "persistent": 2,
+        "stable": 1,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "shop",
+      "profile": "wording",
+      "repeat": 0,
+      "question": "Compare a failing variation with its passing seed and check coverage.",
+      "expected": "HOLD",
+      "decision": "PASS",
+      "expected_goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "planner": "local rules",
+      "evidence": [],
+      "methods": [
+        "compare_cases",
+        "list_regressions"
+      ],
+      "tools_exact": false,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.8301,
+      "facts": [
+        "No matched counterexample example in the requested scope [E1, E2].",
+        "lamp has 2/2 scored checks [E1].",
+        "chair has 1/1 scored checks [E1].",
+        "desk has 1/1 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4
+      }
+    },
+    {
+      "domain": "shop",
+      "profile": "missing",
+      "repeat": 0,
+      "question": "Which requirements have missing evidence?",
+      "expected": "INSUFFICIENT EVIDENCE",
+      "decision": "INSUFFICIENT EVIDENCE",
+      "expected_goals": [
+        "coverage"
+      ],
+      "goals": [
+        "coverage"
+      ],
+      "planner": "local rules",
+      "evidence": [],
+      "methods": [
+        "compare_cases"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 3.044,
+      "facts": [
+        "lamp has 2/2 scored checks [E1].",
+        "chair has 0/1 scored checks [E1].",
+        "desk has 1/1 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "error": 1
+      }
+    },
+    {
+      "domain": "shop",
+      "profile": "unstable",
+      "repeat": 0,
+      "question": "What broke and what was fixed?",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "fixed",
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "fixed",
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 3.3056,
+      "facts": [
+        "P3 sample3 turn 1, chair (numeric) fixed. Baseline fail 98 vs {'value': 89, 'tolerance': 0}, candidate pass 89 vs {'value': 89, 'tolerance': 0} [E1, E2, E3, E4].",
+        "P4 sample4 turn 1, desk (numeric) new_failure. Baseline pass 240 vs {'value': 240, 'tolerance': 0}, candidate fail 420 vs {'value': 240, 'tolerance': 0} [E1, E6, E7, E8]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 1,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "shop",
+      "profile": "unstable",
+      "repeat": 1,
+      "question": "What broke and what was fixed?",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "fixed",
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "fixed"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.7476,
+      "facts": [
+        "P3 sample3 turn 1, chair (numeric) fixed. Baseline fail 98 vs {'value': 89, 'tolerance': 0}, candidate pass 89 vs {'value': 89, 'tolerance': 0} [E1, E2, E3, E4].",
+        "No matched regression example in the requested scope [E1, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "fixed": 1
+      },
+      "initial_tools_exact": false
+    },
+    {
+      "domain": "shop",
+      "profile": "unstable",
+      "repeat": 2,
+      "question": "What broke and what was fixed?",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "fixed",
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "fixed",
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.5158,
+      "facts": [
+        "P3 sample3 turn 1, chair (numeric) fixed. Baseline fail 98 vs {'value': 89, 'tolerance': 0}, candidate pass 89 vs {'value': 89, 'tolerance': 0} [E1, E2, E3, E4].",
+        "P4 sample4 turn 1, desk (numeric) new_failure. Baseline pass 240 vs {'value': 240, 'tolerance': 0}, candidate fail 420 vs {'value': 240, 'tolerance': 0} [E1, E6, E7, E8]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 1,
+        "new_failure": 1
+      }
+    }
+  ]
+}

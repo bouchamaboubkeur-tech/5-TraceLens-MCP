@@ -1,6 +1,6 @@
 # TraceLens MCP · Autonomous evaluation roadmap
 
-**Status — Phases 9–14 implemented in the [autonomous CLI](examples/lab/AUTONOMOUS.md). Phases 15–18 remain planned.** This is a separate continuation of the [original plan](PROJECT_PLAN.md) after Phase 8. The optional viewer previously penciled in for Phase 9 moves to the end of this roadmap. The [existing CLI](README.md) continues to investigate recorded Synapse results.
+**Status — Phases 9–14 implemented in the [autonomous CLI](examples/lab/AUTONOMOUS.md). [Phase 15 development evaluation](evaluation/PHASE15.md) completed. Phases 16–18 remain planned.** This is a separate continuation of the [original plan](PROJECT_PLAN.md) after Phase 8. The optional viewer previously penciled in for Phase 9 moves to the end of this roadmap. The [existing CLI](README.md) continues to investigate recorded Synapse results.
 
 ## What a developer should be able to do
 
@@ -191,4 +191,4 @@ Add a small local viewer only if it helps users compare responses, inspect evide
 | Phase 16 | Inspect how reliably the workflow detects regressions on unseen examples |
 | Phase 17 | Install it and evaluate a supported application using the published guide |
 
-**Next development task** — measure reliability against independently labeled applications in Phase 15.
+**Next development task** — evaluate the frozen workflow on the 30 reserved version pairs in Phase 16.

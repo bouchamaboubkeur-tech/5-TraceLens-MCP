@@ -1,0 +1,48 @@
+{
+  "before/original/retest=False": {
+    "complete": 3,
+    "correct": 24,
+    "confirmations": 0,
+    "attempts": 324,
+    "mcp": 85
+  },
+  "after/original/retest=False": {
+    "complete": 3,
+    "correct": 27,
+    "confirmations": 0,
+    "attempts": 324,
+    "mcp": 95
+  },
+  "after/raw/retest=False": {
+    "complete": 21,
+    "correct": 27,
+    "confirmations": 0,
+    "attempts": 324,
+    "mcp": 123
+  },
+  "after/corrected/retest=False": {
+    "complete": 27,
+    "correct": 27,
+    "confirmations": 0,
+    "attempts": 324,
+    "mcp": 144
+  },
+  "after/corrected/retest=True": {
+    "complete": 27,
+    "correct": 27,
+    "confirmations": 3,
+    "attempts": 336,
+    "mcp": 144
+  },
+  "after/rules/retest=False": {
+    "complete": 27,
+    "correct": 27,
+    "confirmations": 0,
+    "attempts": 324,
+    "mcp": 144
+  },
+  "duplicates_rejected_old_new": [
+    0,
+    0
+  ]
+}

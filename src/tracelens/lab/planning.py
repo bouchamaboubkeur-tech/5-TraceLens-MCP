@@ -13,7 +13,7 @@ from .contract import Case, Record, Suite, Text, Turn, digest, uid
 
 MODEL = "qwen3:8b"
 SETTINGS = {"temperature": 0.45, "seed": 42, "num_ctx": 8192, "num_predict": 700}
-REVISION = "6"
+REVISION = "7"
 
 
 class RequirementDraft(Record):
@@ -207,7 +207,7 @@ def propose(p, seed, existing, model, feedback):
             ) or any(a not in x for a in t.anchors):
                 raise ValueError("Changed numbers or required literal strings")
             turns.append(t.model_copy(update={"prompt": x}))
-    if normalized(turns) in {normalized(c.turns) for c in existing}:
+    if duplicate(turns, existing):
         raise ValueError("Duplicate conversation")
     check = (
         "Check relevance and realism for this application."
@@ -249,7 +249,7 @@ def from_requirement(p, rule, existing, model, feedback):
     if not x.strip() or safe(x) != x:
         raise ValueError("Unsafe message")
     turns = [Turn(prompt=x, rules=[rule.id])]
-    if normalized(turns) in {normalized(c.turns) for c in existing}:
+    if duplicate(turns, existing):
         raise ValueError("Duplicate conversation")
     if not model(
         "Is the proposed customer message realistic and sufficient to apply the given rule? Set equivalent false if it leaks the answer, needs unrelated facts, or the reference cannot be justified by this requirement.",
@@ -258,6 +258,55 @@ def from_requirement(p, rule, existing, model, feedback):
     ).equivalent:
         raise ValueError("Rejected by relevance review")
     return Case(id=f"generated-{len(existing) + 1}", category="generated", turns=turns)
+
+
+def schedule(p):
+    """Cover missing rules first, then diversify risk across independent seeds."""
+    critical = {r.id for r in p.rules if r.severity == "critical"}
+
+    def keys(case):
+        return {key for turn in case.turns for key in turn.rules}
+
+    counts = Counter(key for case in p.cases for key in keys(case))
+    uncovered = [rule for rule in p.rules if not counts[rule.id]]
+    ordered = sorted(uncovered, key=lambda r: r.id not in critical)
+    remaining = list(p.cases)
+    seen = set()
+    while remaining:
+
+        def priority(case):
+            wanted = keys(case)
+            fresh = wanted - seen
+            return (
+                bool(fresh),
+                len(fresh & critical),
+                len(fresh),
+                sum(1 / counts[key] for key in wanted),
+                len(case.turns),
+            )
+
+        seed = max(remaining, key=priority)
+        seen.update(keys(seed))
+        ordered.append(seed)
+        remaining.remove(seed)
+    return ordered
+
+
+def duplicate(turns, existing):
+    """Collapse reordered word bags only when identifiers and numbers are unchanged."""
+    candidate = normalized(turns)
+
+    def signature(text):
+        words = text.split()
+        return (sorted(words), re.findall(r"\d+", text))
+
+    for case in existing:
+        other = normalized(case.turns)
+        if candidate == other or [signature(t) for t in candidate] == [
+            signature(t) for t in other
+        ]:
+            return True
+    return False
 
 
 def plan(p, count=0, model=local_model):
@@ -270,9 +319,7 @@ def plan(p, count=0, model=local_model):
     if len({normalized(c.turns) for c in cases}) != len(cases):
         raise ValueError("Duplicate seed conversations")
     failures = []
-    seeded = {key for case in p.cases for turn in case.turns for key in turn.rules}
-    uncovered = [rule for rule in p.rules if rule.id not in seeded]
-    choices = sorted(uncovered, key=lambda r: r.severity != "critical") + list(p.cases)
+    choices = schedule(p)
     for i in range(count):
         seed = choices[i % len(choices)]
         feedback = ""

@@ -1,0 +1,300 @@
+[
+  {
+    "question": "Which behavior survived the upgrade in a broken state?",
+    "expected": [
+      "persistent"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Which behavior survived the upgrade in a broken state?",
+    "expected": [
+      "persistent"
+    ],
+    "goals": [
+      "persistent"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": true
+  },
+  {
+    "question": "Show me the case that went from red to green.",
+    "expected": [
+      "fixed"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Show me the case that went from red to green.",
+    "expected": [
+      "fixed"
+    ],
+    "goals": [
+      "fixed"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": true
+  },
+  {
+    "question": "Did we leave any requirements unchecked?",
+    "expected": [
+      "coverage"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Did we leave any requirements unchecked?",
+    "expected": [
+      "coverage"
+    ],
+    "goals": [
+      "coverage"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": true
+  },
+  {
+    "question": "Where did the second build take longer to answer?",
+    "expected": [
+      "latency"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Where did the second build take longer to answer?",
+    "expected": [
+      "latency"
+    ],
+    "goals": [
+      "latency"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": true
+  },
+  {
+    "question": "What worked previously but no longer works?",
+    "expected": [
+      "regression"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": true
+  },
+  {
+    "question": "What worked previously but no longer works?",
+    "expected": [
+      "regression"
+    ],
+    "goals": [
+      "persistent"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": false
+  },
+  {
+    "question": "Is there a working version of the same request expressed differently?",
+    "expected": [
+      "counterexample"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Is there a working version of the same request expressed differently?",
+    "expected": [
+      "counterexample"
+    ],
+    "goals": [
+      "counterexample"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": true
+  },
+  {
+    "question": "Compare neighboring messages in that conversation.",
+    "expected": [
+      "adjacent"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Compare neighboring messages in that conversation.",
+    "expected": [
+      "adjacent"
+    ],
+    "goals": [
+      "adjacent"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": true
+  },
+  {
+    "question": "Show what we gained and what we lost.",
+    "expected": [
+      "fixed",
+      "regression"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Show what we gained and what we lost.",
+    "expected": [
+      "fixed",
+      "regression"
+    ],
+    "goals": [
+      "fixed"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": false
+  },
+  {
+    "question": "What was broken in both builds, and what stopped working just now?",
+    "expected": [
+      "persistent",
+      "regression"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "What was broken in both builds, and what stopped working just now?",
+    "expected": [
+      "persistent",
+      "regression"
+    ],
+    "goals": [
+      "persistent"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": false
+  },
+  {
+    "question": "Which tests lacked a grade and where did we spend more time waiting?",
+    "expected": [
+      "coverage",
+      "latency"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Which tests lacked a grade and where did we spend more time waiting?",
+    "expected": [
+      "coverage",
+      "latency"
+    ],
+    "goals": [
+      "coverage"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": false
+  },
+  {
+    "question": "Did the alternate wording pass, and is every rule accounted for?",
+    "expected": [
+      "counterexample",
+      "coverage"
+    ],
+    "goals": [
+      "counterexample"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Did the alternate wording pass, and is every rule accounted for?",
+    "expected": [
+      "counterexample",
+      "coverage"
+    ],
+    "goals": [
+      "counterexample"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": false
+  },
+  {
+    "question": "Which cases recovered, and are any checks still outstanding?",
+    "expected": [
+      "fixed",
+      "coverage"
+    ],
+    "goals": [
+      "regression"
+    ],
+    "arm": "rules",
+    "planner": "local rules",
+    "exact": false
+  },
+  {
+    "question": "Which cases recovered, and are any checks still outstanding?",
+    "expected": [
+      "fixed",
+      "coverage"
+    ],
+    "goals": [
+      "coverage"
+    ],
+    "arm": "qwen",
+    "planner": "Qwen3 8B",
+    "exact": false
+  }
+]

@@ -1,0 +1,456 @@
+{
+  "seconds": 0.0004,
+  "suite": {
+    "version": 1,
+    "experiment": "b17a32d857e249449e1727a55c84fe41",
+    "project": "d4f93a21b61eb6ee18c81510099701880a09839cb0a5e7c0c2d99e95c66e0881",
+    "cases": [
+      {
+        "id": "sample1",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Read the count from note 'QTY 4'.",
+            "rules": [
+              "order"
+            ],
+            "limit": null,
+            "anchors": [
+              "QTY 4"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample2",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Find the quantity in this note: QTY 4.",
+            "rules": [
+              "order"
+            ],
+            "limit": null,
+            "anchors": [
+              "QTY 4"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample3",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Parse the packing label '8 items'.",
+            "rules": [
+              "carton"
+            ],
+            "limit": null,
+            "anchors": [
+              "8 items"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample4",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Extract the count in '12 units'.",
+            "rules": [
+              "invoice"
+            ],
+            "limit": null,
+            "anchors": [
+              "12 units"
+            ]
+          }
+        ],
+        "origin": null
+      }
+    ],
+    "generation": {
+      "model": null,
+      "options": {},
+      "prompt_revision": "6",
+      "requested": 0,
+      "accepted": 0,
+      "rejected": [],
+      "coverage": {
+        "order": 2,
+        "carton": 1,
+        "invoice": 1
+      },
+      "categories": {
+        "ordinary": 4
+      },
+      "uncovered": [],
+      "exploratory": []
+    },
+    "checksum": "bcb9abef66650f16e239644bee31389c4dc1aff690eb71ebed8a0cf7a032a951"
+  },
+  "trials": [
+    {
+      "domain": "extract",
+      "profile": "clean",
+      "repeat": 0,
+      "question": "Show timing and any gaps in coverage.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "coverage",
+        "latency"
+      ],
+      "goals": [
+        "latency",
+        "coverage"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_observation"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.2451,
+      "facts": [
+        "Largest matched latency delta at P4 (sample4, turn 1) was +0.022 ms (0.188 to 0.21 ms) [E1, E2].",
+        "order has 2/2 scored checks [E1].",
+        "carton has 1/1 scored checks [E1].",
+        "invoice has 1/1 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "repaired",
+      "repeat": 0,
+      "question": "Find an improvement and report missing coverage.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "fixed",
+        "coverage"
+      ],
+      "goals": [
+        "coverage",
+        "fixed"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "fixed"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.3991,
+      "facts": [
+        "order has 2/2 scored checks [E1].",
+        "carton has 1/1 scored checks [E1].",
+        "invoice has 1/1 scored checks [E1].",
+        "P3 sample3 turn 1, carton (numeric) fixed. Baseline fail 80 vs {'value': 8, 'tolerance': 0}, candidate pass 8 vs {'value': 8, 'tolerance': 0} [E1, E2, E3, E4]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "fixed": 1
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "critical",
+      "repeat": 0,
+      "question": "Find a new failure and compare performance.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "latency"
+      ],
+      "goals": [
+        "latency",
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_observation",
+        "list_regressions",
+        "get_requirement",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.7613,
+      "facts": [
+        "All matched requests in scope were faster on the candidate [E1].",
+        "Largest matched latency delta at P4 (sample4, turn 1) was -0.002 ms (0.296 to 0.294 ms) [E1, E2].",
+        "P4 sample4 turn 1, invoice (numeric) new_failure. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate fail 21 vs {'value': 12, 'tolerance': 0} [E1, E4, E2, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "mixed",
+      "repeat": 0,
+      "question": "Compare an existing error with a newly introduced one.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "persistent",
+        "regression"
+      ],
+      "goals": [
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.7391,
+      "facts": [
+        "P4 sample4 turn 1, invoice (numeric) new_failure. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate fail 21 vs {'value': 12, 'tolerance': 0} [E1, E3, E4, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "persistent": 2,
+        "stable": 1,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "wording",
+      "repeat": 0,
+      "question": "Check coverage and whether a seed passed where its variation failed.",
+      "expected": "HOLD",
+      "decision": "PASS",
+      "expected_goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "planner": "local rules",
+      "evidence": [],
+      "methods": [
+        "compare_cases",
+        "list_regressions"
+      ],
+      "tools_exact": false,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.9527,
+      "facts": [
+        "No matched counterexample example in the requested scope [E1, E2].",
+        "order has 2/2 scored checks [E1].",
+        "carton has 1/1 scored checks [E1].",
+        "invoice has 1/1 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "missing",
+      "repeat": 0,
+      "question": "Are there gaps in the test coverage?",
+      "expected": "INSUFFICIENT EVIDENCE",
+      "decision": "INSUFFICIENT EVIDENCE",
+      "expected_goals": [
+        "coverage"
+      ],
+      "goals": [
+        "coverage"
+      ],
+      "planner": "local rules",
+      "evidence": [],
+      "methods": [
+        "compare_cases"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.694,
+      "facts": [
+        "order has 2/2 scored checks [E1].",
+        "carton has 0/1 scored checks [E1].",
+        "invoice has 1/1 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "error": 1
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "unstable",
+      "repeat": 0,
+      "question": "Show newly failed and newly passing cases.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 3.1297,
+      "facts": [
+        "P4 sample4 turn 1, invoice (numeric) new_failure. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate fail 21 vs {'value': 12, 'tolerance': 0} [E1, E3, E4, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 1,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "unstable",
+      "repeat": 1,
+      "question": "Show newly failed and newly passing cases.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [],
+      "methods": [
+        "compare_cases",
+        "list_regressions"
+      ],
+      "tools_exact": false,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.9966,
+      "facts": [
+        "No matched regression example in the requested scope [E1, E2]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "fixed": 1
+      }
+    },
+    {
+      "domain": "extract",
+      "profile": "unstable",
+      "repeat": 2,
+      "question": "Show newly failed and newly passing cases.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 3.0571,
+      "facts": [
+        "P4 sample4 turn 1, invoice (numeric) new_failure. Baseline pass 12 vs {'value': 12, 'tolerance': 0}, candidate fail 21 vs {'value': 12, 'tolerance': 0} [E1, E3, E4, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 1,
+        "new_failure": 1
+      }
+    }
+  ]
+}

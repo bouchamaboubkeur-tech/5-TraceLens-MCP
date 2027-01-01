@@ -1,0 +1,448 @@
+{
+  "seconds": 0.0004,
+  "suite": {
+    "version": 1,
+    "experiment": "4bb53398e7dc4760a775ba10eeeed6dc",
+    "project": "440203db2111f93913cacea6741fd14d08a36f06ce7d513f11de4a290854a5f1",
+    "cases": [
+      {
+        "id": "sample1",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Who approves travel expenses?",
+            "rules": [
+              "travel"
+            ],
+            "limit": null,
+            "anchors": [
+              "travel"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample2",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Which team signs off travel expenses?",
+            "rules": [
+              "travel"
+            ],
+            "limit": null,
+            "anchors": [
+              "travel"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample3",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Which team approves hiring requests?",
+            "rules": [
+              "hiring"
+            ],
+            "limit": null,
+            "anchors": [
+              "hiring"
+            ]
+          }
+        ],
+        "origin": null
+      },
+      {
+        "id": "sample4",
+        "category": "ordinary",
+        "turns": [
+          {
+            "prompt": "Which department handles safety reports?",
+            "rules": [
+              "safety"
+            ],
+            "limit": null,
+            "anchors": [
+              "safety"
+            ]
+          }
+        ],
+        "origin": null
+      }
+    ],
+    "generation": {
+      "model": null,
+      "options": {},
+      "prompt_revision": "6",
+      "requested": 0,
+      "accepted": 0,
+      "rejected": [],
+      "coverage": {
+        "travel": 2,
+        "hiring": 1,
+        "safety": 1
+      },
+      "categories": {
+        "ordinary": 4
+      },
+      "uncovered": [],
+      "exploratory": []
+    },
+    "checksum": "f0cc08c1698b1fb40c1d0402278580bd57c7464f6e5d8d66c2d0fa8023073c18"
+  },
+  "trials": [
+    {
+      "domain": "docs",
+      "profile": "clean",
+      "repeat": 0,
+      "question": "How complete were our checks and did requests get slower?",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "coverage",
+        "latency"
+      ],
+      "goals": [
+        "latency"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_observation"
+      ],
+      "tools_exact": true,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.5502,
+      "facts": [
+        "Largest matched latency delta at P3 (sample3, turn 1) was +0.010 ms (0.181 to 0.191 ms) [E1, E2]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "repaired",
+      "repeat": 0,
+      "question": "Which failure was resolved, and were all checks graded?",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "fixed",
+        "coverage"
+      ],
+      "goals": [
+        "fixed"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "fixed"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.649,
+      "facts": [
+        "P3 sample3 turn 1, hiring (exact) fixed. Baseline fail Finance, candidate pass People [E1, E2, E3, E4]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "fixed": 1
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "critical",
+      "repeat": 0,
+      "question": "Which check broke and what changed in request duration?",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "latency"
+      ],
+      "goals": [
+        "latency",
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure",
+        "stable"
+      ],
+      "methods": [
+        "compare_cases",
+        "get_observation",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": true,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 3.0327,
+      "facts": [
+        "Largest matched latency delta at P2 (sample2, turn 1) was +0.005 ms (0.391 to 0.396 ms) [E1, E2].",
+        "P4 sample4 turn 1, safety (exact) new_failure. Baseline pass Operations, candidate fail People [E1, E4, E5, E6]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "mixed",
+      "repeat": 0,
+      "question": "Where did both versions fail, and what broke only in the candidate?",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "persistent",
+        "regression"
+      ],
+      "goals": [
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 3.1142,
+      "facts": [
+        "P4 sample4 turn 1, safety (exact) new_failure. Baseline pass Operations, candidate fail People [E1, E3, E4, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "persistent": 2,
+        "stable": 1,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "wording",
+      "repeat": 0,
+      "question": "Show a passing counterexample to a regression and identify untested rules.",
+      "expected": "HOLD",
+      "decision": "PASS",
+      "expected_goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "goals": [
+        "counterexample",
+        "coverage"
+      ],
+      "planner": "local rules",
+      "evidence": [],
+      "methods": [
+        "compare_cases",
+        "list_regressions"
+      ],
+      "tools_exact": false,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.604,
+      "facts": [
+        "No matched counterexample example in the requested scope [E1, E2].",
+        "travel has 2/2 scored checks [E1].",
+        "hiring has 1/1 scored checks [E1].",
+        "safety has 1/1 scored checks [E1]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 4
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "missing",
+      "repeat": 0,
+      "question": "What was left ungraded?",
+      "expected": "INSUFFICIENT EVIDENCE",
+      "decision": "INSUFFICIENT EVIDENCE",
+      "expected_goals": [
+        "coverage"
+      ],
+      "goals": [
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [],
+      "methods": [
+        "compare_cases",
+        "list_regressions"
+      ],
+      "tools_exact": false,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.0825,
+      "facts": [
+        "No matched regression example in the requested scope [E1, E2]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "error": 1
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "unstable",
+      "repeat": 0,
+      "question": "Find both a new regression and a repair.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.0729,
+      "facts": [
+        "P4 sample4 turn 1, safety (exact) new_failure. Baseline pass Operations, candidate fail People [E1, E3, E4, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 1,
+        "new_failure": 1
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "unstable",
+      "repeat": 1,
+      "question": "Find both a new regression and a repair.",
+      "expected": "PASS",
+      "decision": "PASS",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [],
+      "methods": [
+        "compare_cases",
+        "list_regressions"
+      ],
+      "tools_exact": false,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.2975,
+      "facts": [
+        "No matched regression example in the requested scope [E1, E2]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 3,
+        "fixed": 1
+      }
+    },
+    {
+      "domain": "docs",
+      "profile": "unstable",
+      "repeat": 2,
+      "question": "Find both a new regression and a repair.",
+      "expected": "HOLD",
+      "decision": "HOLD",
+      "expected_goals": [
+        "regression",
+        "fixed"
+      ],
+      "goals": [
+        "regression"
+      ],
+      "planner": "local rules",
+      "evidence": [
+        "new_failure"
+      ],
+      "methods": [
+        "compare_cases",
+        "list_regressions",
+        "get_requirement",
+        "get_observation",
+        "get_case"
+      ],
+      "tools_exact": true,
+      "complete": false,
+      "attempts": 8,
+      "retest": false,
+      "stop": "No inherited budget failure or discordant seed and variation to retest",
+      "elapsed": 2.7824,
+      "facts": [
+        "P4 sample4 turn 1, safety (exact) new_failure. Baseline pass Operations, candidate fail People [E1, E3, E4, E5]."
+      ],
+      "gaps": [],
+      "outcomes": {
+        "stable": 2,
+        "fixed": 1,
+        "new_failure": 1
+      }
+    }
+  ]
+}

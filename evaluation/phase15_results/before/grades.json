@@ -1,0 +1,146 @@
+[
+  {
+    "domain": "shop",
+    "kind": "numeric",
+    "label": "pass",
+    "observed": "pass"
+  },
+  {
+    "domain": "shop",
+    "kind": "numeric",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "shop",
+    "kind": "numeric",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "shop",
+    "kind": "numeric",
+    "label": "pass",
+    "observed": "pass"
+  },
+  {
+    "domain": "shop",
+    "kind": "catalog",
+    "label": "pass",
+    "observed": "pass"
+  },
+  {
+    "domain": "shop",
+    "kind": "catalog",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "shop",
+    "kind": "catalog",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "shop",
+    "kind": "catalog",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "docs",
+    "kind": "exact",
+    "label": "pass",
+    "observed": "pass"
+  },
+  {
+    "domain": "docs",
+    "kind": "exact",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "docs",
+    "kind": "member",
+    "label": "pass",
+    "observed": "pass"
+  },
+  {
+    "domain": "docs",
+    "kind": "member",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "docs",
+    "kind": "exact",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "docs",
+    "kind": "exact",
+    "label": "pass",
+    "observed": "pass"
+  },
+  {
+    "domain": "docs",
+    "kind": "explore",
+    "label": "unscored",
+    "observed": "unscored"
+  },
+  {
+    "domain": "docs",
+    "kind": "rubric",
+    "label": "unscored",
+    "observed": "unscored"
+  },
+  {
+    "domain": "extract",
+    "kind": "numeric",
+    "label": "pass",
+    "observed": "pass"
+  },
+  {
+    "domain": "extract",
+    "kind": "numeric",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "extract",
+    "kind": "numeric",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "extract",
+    "kind": "numeric",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "extract",
+    "kind": "numeric",
+    "label": "pass",
+    "observed": "pass"
+  },
+  {
+    "domain": "extract",
+    "kind": "numeric",
+    "label": "pass",
+    "observed": "pass"
+  },
+  {
+    "domain": "extract",
+    "kind": "schema",
+    "label": "fail",
+    "observed": "fail"
+  },
+  {
+    "domain": "extract",
+    "kind": "schema",
+    "label": "pass",
+    "observed": "pass"
+  }
+]
