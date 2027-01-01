@@ -79,6 +79,9 @@ class Provider:
             or packet["outcomes"] != {OUTCOME[self.item["condition"]]: 1}
         ):
             raise ValueError("Non-reserved input")
+        return await self._send_groq(messages, options)
+
+    async def _send_groq(self, messages, options):
         body = dict(
             model=MODEL,
             messages=messages,
@@ -118,11 +121,17 @@ class Provider:
 
 async def main(arm, folder, key, providers, retry):
     check_source(arm)
+    await run_trials(arm, folder, key, providers, retry, cases, fixture, Provider)
+
+
+async def run_trials(
+    arm, folder, key, providers, retry, inventory, build, adapter, interval=6.1
+):
     if "groq" in providers and not key:
         raise ValueError("Set GROQ_API_KEY for this evaluation")
     folder.mkdir(parents=True, exist_ok=True)
     next_request = 0
-    items = list(cases())
+    items = list(inventory())
     if arm == "after":
         items.reverse()
     for item in items:
@@ -142,7 +151,7 @@ async def main(arm, folder, key, providers, retry):
             pending.append((name, path, history))
         if not pending:
             continue
-        data, d, change = fixture(item)
+        data, d, change = build(item)
         async with open_evidence(data) as host:
             if item["index"] % 2:
                 pending.reverse()
@@ -150,7 +159,7 @@ async def main(arm, folder, key, providers, retry):
                 if name == "groq":
                     await asyncio.sleep(max(0, next_request - time.monotonic()))
                 host.trace.clear()
-                provider = Provider(name, key, item)
+                provider = adapter(name, key, item)
                 started = time.perf_counter()
                 report = await agent.investigate(host, data, item["question"], provider)
                 elapsed = round((time.perf_counter() - started) * 1000, 2)
@@ -161,7 +170,7 @@ async def main(arm, folder, key, providers, retry):
                 if name == "groq":
                     delay = provider.meta.get("retry_after", "")
                     next_request = time.monotonic() + max(
-                        6.1, float(delay) + 1 if delay.isdigit() else 0
+                        interval, float(delay) + 1 if delay.isdigit() else 0
                     )
                 await agent.verify_report(data, report)
                 if history and history[0]["packet"] != provider.meta["packet"]:

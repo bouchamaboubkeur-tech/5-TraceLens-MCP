@@ -66,27 +66,76 @@ def reconcile(question, choice):
     return proposed
 
 
-async def choose(question, overview, model):
-    goals = fallback(question)
-    options = list(GOALS) + [
-        "regression+latency",
-        "regression+coverage",
-        "adjacent+latency",
-        "counterexample+latency",
-        "fixed+regression",
-        "persistent+regression",
-        "fixed+coverage",
-        "counterexample+coverage",
-        "persistent+coverage",
-        "adjacent+coverage",
-        "coverage+latency",
+# Keep requested/reconcile unchanged for historical benchmark replay.
+def intent(question):
+    """Recognize explicit obligations. Leave implicit or ambiguous requests to the model."""
+    signals = {
+        "adjacent": r"adjacent|consecutive|neighboring|previous turn|follow.up|successive|inherited",
+        "counterexample": r"counterexample|passing example|wording|phrasing|still (?:works|passes)|seed",
+        "latency": r"latency|slow\w*|fast\w*|speed|timing|duration|response times?|performance|how long|extra time",
+        "coverage": r"coverage|gaps?|unscored|ungraded|untested|missing evidence|incomplete|(?:all|every) .{0,30}(?:grad\w*|scor\w*)",
+        "fixed": r"fix\w*|resolv\w*|repair\w*|improv\w*|now pass\w*|newly passing|started working",
+        "persistent": r"persist\w*|shared (?:error|failure|issue)|existing (?:error|failure)|both (?:\w+ )?(?:fail\w*|miss\w*)|(?:error|mistake|incorrect|fail\w*|wrong|issue).{0,30}both (?:versions|builds|releases)",
+        "regression": r"regress\w*|broke\w*|new(?:ly)? (?:fail\w*|error|issue|introduced)|stopped working|only in the candidate",
+    }
+    found = [
+        g
+        for g, p in signals.items()
+        if re.search(r"\b(?:" + p + r")\b", question, re.I)
     ]
+    if "regression" in found and ({"adjacent", "counterexample"} & set(found)):
+        found.remove("regression")
+    return found
+
+
+def refine(question, choice):
+    proposed = choice.split("+")
+    signals = intent(question)
+    if set(signals) == set(proposed):
+        return proposed
+    # Do not discard an implicit second task or reinterpret a negated instruction.
+    if re.search(r"\b(?:not|ignore|without|exclude|skip|except)\b", question, re.I):
+        return proposed
+    if len(signals) == 2 and any(
+        set(signals) == set(plan.split("+")) for plan in PLANS
+    ):
+        return signals
+    if len(signals) == 1 and len(proposed) == 2 and signals[0] in proposed:
+        if not re.search(
+            r"\b(?:and|also|plus|alongside|as well|with|versus|vs)\b|[,;?].*\w",
+            question,
+            re.I,
+        ):
+            return signals
+    return proposed
+
+
+PLANS = list(GOALS) + [
+    "persistent+latency",
+    "fixed+latency",
+    "regression+latency",
+    "regression+coverage",
+    "adjacent+latency",
+    "counterexample+latency",
+    "fixed+regression",
+    "persistent+regression",
+    "fixed+coverage",
+    "counterexample+coverage",
+    "persistent+coverage",
+    "adjacent+coverage",
+    "coverage+latency",
+]
+
+
+async def choose(question, overview, model):
+    goals = intent(question)[:2] or fallback(question)
+    options = PLANS.copy()
     if not model:
         return goals, "local rules"
     messages = [
         {
             "role": "system",
-            "content": "Identify every requested diagnostic. When two different checks are requested, choose a combined option covering both, even if a check might have no matches. adjacent compares neighboring turns in one conversation. counterexample compares a regression with a passing example of the same rule, including wording changes. These two already include the regression. latency compares matched request durations. coverage checks missing grades. fixed means improvements. persistent means both failed. Select a combined goal only if asked for both.",
+            "content": "Classify the question alone. Ignore outcome counts when choosing scope. Default to ONE option without +. Combine only independent requests. Map baseline to candidate: pass to fail = regression, fail to pass = fixed, fail to fail = persistent. A passing control for a regression = counterexample. Neighboring turns = adjacent. Both comparisons already cover the failure. Grading completeness = coverage. Request time = latency. Example: a longstanding bug plus runtime asks for persistent+latency. A single corrected bug asks only for fixed.",
         },
         {
             "role": "user",
@@ -104,7 +153,7 @@ async def choose(question, overview, model):
         answer = await asyncio.wait_for(model(messages, options), timeout=45)
         choice = json.loads(answer["message"]["content"])["choice"]
         if choice in options:
-            selected = reconcile(question, choice)
+            selected = refine(question, choice)
             source = (
                 "Qwen3 8B"
                 if set(selected) == set(choice.split("+"))
@@ -209,7 +258,9 @@ def detail(obs):
     return obs["status"] + (" " + obs["label"] if "label" in obs else "")
 
 
-async def investigate(host, views, question=DEFAULT, model=qwen, *, recorded=None):
+async def investigate(
+    host, views, question=DEFAULT, model=qwen, *, recorded=None, compact=True
+):
     question = safe(question)
     asked = question
     run = views["runs"]["run"]
@@ -293,7 +344,11 @@ async def investigate(host, views, question=DEFAULT, model=qwen, *, recorded=Non
                 continue
             ids = [ref]
             regressions = []
-            if goal in ("regression", "adjacent", "counterexample"):
+            if compact:
+                regressions = [
+                    k for k, row in rows.items() if row["outcome"] == "new_failure"
+                ]
+            elif goal in ("regression", "adjacent", "counterexample"):
                 changes = await read("runs__list_regressions")
                 if not changes:
                     continue
@@ -307,8 +362,11 @@ async def investigate(host, views, question=DEFAULT, model=qwen, *, recorded=Non
                 continue
             if goal == "latency":
                 key = selected[0]
-                observation = await read("runs__get_observation", key)
-                if observation:
+                if not compact:
+                    observation = await read("runs__get_observation", key)
+                    if observation:
+                        ids.append(observation[1])
+                if compact or observation:
                     row = rows[key]
                     a, b = row["base_ms"], row["candidate_ms"]
                     if b < a:
@@ -316,7 +374,7 @@ async def investigate(host, views, question=DEFAULT, model=qwen, *, recorded=Non
                             f"All matched requests in scope were faster on the candidate [{ref}]."
                         )
                     facts.append(
-                        f"Largest matched latency delta at {key} ({row['case']}, turn {row['turn']}) was {b - a:+.3f} ms ({a} to {b} ms) [{ref}, {observation[1]}]."
+                        f"Largest matched latency delta at {key} ({row['case']}, turn {row['turn']}) was {b - a:+.3f} ms ({a} to {b} ms) [{', '.join(ids)}]."
                     )
                 continue
             requirement = await read(
@@ -396,6 +454,7 @@ async def investigate(host, views, question=DEFAULT, model=qwen, *, recorded=Non
         partial=bool(gaps),
         gaps=list(dict.fromkeys(gaps)),
         protocols=host.protocols,
+        **({"revision": 2} if compact else {}),
     )
 
 
@@ -430,6 +489,7 @@ async def verify_report(views, report):
         report["asked"],
         None,
         recorded=(report["goals"], report["planner"]),
+        compact=report.get("revision") == 2,
     )
     if digest(replayed) != digest(report):
         raise ValueError("Unverified citation or finding")

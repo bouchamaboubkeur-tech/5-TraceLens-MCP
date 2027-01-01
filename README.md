@@ -28,6 +28,12 @@ In a recorded Qwen3 8B test, both versions passed the two original routing examp
 
 The original Synapse demo below uses a separate seven-tool catalog. The application evaluator discovers five run-specific tools and supports offline decision replay.
 
+## Investigation efficiency · Phase 16.5
+
+On 30 new questions, Qwen3 8B answered exactly the requested diagnostics in **25/30** investigations, up from **13/30**. Total MCP calls fell from 155 to 105. Complete answers stayed at 26/30. Groq rate limits left 11 paired GPT-OSS trials. Exact answers held at 9/11 while calls fell from 59 to 42.
+
+[Comparison and limitations](evaluation/PHASE165.md) · [Question-by-question results](evaluation/phase165_results/CASES.md) · [Replay instructions](evaluation/PHASE165_METHOD.md)
+
 ## Reserved comparison · Phase 16
 
 On 30 reserved synthetic cases, optimized Qwen3 8B and GPT-OSS 120B each gathered all requested evidence in **24/30** investigations. GPT-OSS chose exactly the requested goals in 24, compared with Qwen’s 17. Both missed all three questions combining a persistent failure with a timing comparison. The deterministic release policy made 30/30 correct decisions on these same inputs.

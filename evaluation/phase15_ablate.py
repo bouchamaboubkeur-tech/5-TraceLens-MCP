@@ -60,7 +60,12 @@ async def measure(before, after, suites, actions, retest):
             "rules": fallback(r["question"]),
         }[actions]
         report = await investigate(
-            Local(data), data, r["question"], None, recorded=(goals, "replay")
+            Local(data),
+            data,
+            r["question"],
+            None,
+            recorded=(goals, "replay"),
+            compact=False,
         )
         await verify_report(data, report)
         rows = data["runs"]["tools"]["compare_cases"]["all"]["pairs"]

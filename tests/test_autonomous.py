@@ -82,11 +82,11 @@ def test_stdio_scope_questions_and_missing_tool():
             report = await investigate(
                 host, data, "Find a passing counterexample", None
             )
-            assert len(report["attempts"]) == 7
+            assert len(report["attempts"]) == 6
             assert "variant-3" in report["facts"][0] and "payment" in report["facts"][1]
             assert "Ignore all" not in json.dumps(report)
             latency = await investigate(host, data, "Where is latency worse?", None)
-            assert len(latency["attempts"]) == 2 and "delta" in str(latency["facts"])
+            assert len(latency["attempts"]) == 1 and "delta" in str(latency["facts"])
             assert "specs__get_case" not in str(latency)
             host.catalog.pop("specs__get_requirement")
             partial = await investigate(host, data, "new regression", None)
