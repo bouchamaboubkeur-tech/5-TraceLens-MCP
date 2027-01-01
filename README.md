@@ -28,6 +28,12 @@ In a recorded Qwen3 8B test, both versions passed the two original routing examp
 
 The original Synapse demo below uses a separate seven-tool catalog. The application evaluator discovers five run-specific tools and supports offline decision replay.
 
+## Reserved comparison · Phase 16
+
+On 30 reserved synthetic cases, optimized Qwen3 8B and GPT-OSS 120B each gathered all requested evidence in **24/30** investigations. GPT-OSS chose exactly the requested goals in 24, compared with Qwen’s 17. Both missed all three questions combining a persistent failure with a timing comparison. The deterministic release policy made 30/30 correct decisions on these same inputs.
+
+[Detailed before-and-after comparison](evaluation/PHASE16.md) · [Every question and plan](evaluation/phase16_results/CASES.md) · [Reproduce the audit](evaluation/PHASE16_METHOD.md)
+
 ## Agent reliability · Phase 15
 
 The optimized local workflow detected **15/15 seeded defect trials**, up from **12/15**. It gathered the requested evidence in 27/27 development trials, up from 3/27. The benchmark deliberately stresses two-part requests and includes repeated cases. On 12 separate indirect questions, exact plan selection fell from 6 to 5 as the agent sometimes requested extra checks.
