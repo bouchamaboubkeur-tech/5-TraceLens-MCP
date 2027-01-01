@@ -8,12 +8,22 @@ In a Python 3.12 virtual environment, run these two commands. The demo needs no 
 
 ```sh
 python -m pip install https://github.com/bouchamaboubkeur-tech/5-TraceLens-MCP/archive/refs/heads/main.zip
-tracelens demo
+tracelens demo --view
 ```
 
 **[Set up Windows or Linux and connect your app](GETTING_STARTED.md)** | [Installation tests](https://github.com/bouchamaboubkeur-tech/5-TraceLens-MCP/actions/workflows/install.yml)
 
-[![Watch the 49-second CLI walkthrough](portfolio/CLI-Cover.png)](portfolio/TraceLens-CLI.mp4)
+## Explore the dashboard
+
+![TraceLens dashboard with paired results, five regressions and six MCP evidence calls](portfolio/dashboard.png)
+
+Click **Regressions** to filter changed checks. Open a row to compare prompts, expected values and actual answers. Follow an evidence ID into **MCP trace** to inspect the tool arguments and verified response behind each finding.
+
+```sh
+tracelens view
+```
+
+This opens the latest saved evaluation in your browser. The dashboard works offline and never contacts the target applications. [Open several runs or save a dashboard](GETTING_STARTED.md#review-a-saved-run-in-the-dashboard) · [See the MCP trace](portfolio/mcp-trace.png) · [See the response comparison](portfolio/comparison.png)
 
 [Watch the walkthrough](portfolio/TraceLens-CLI.mp4?raw=true) | [Demo evidence and commands](portfolio/README.md)
 

@@ -37,8 +37,21 @@ def exercise(root):
             raise RuntimeError(p.stdout + p.stderr)
         return p.stdout
 
-    assert "HOLD" in cli("demo")
-    assert "INSUFFICIENT EVIDENCE" in cli("demo", "--missing")
+    good = cli("demo")
+    missing = cli("demo", "--missing")
+    assert "HOLD" in good and "INSUFFICIENT EVIDENCE" in missing
+    cli("view", good.splitlines()[0], missing.splitlines()[0], "--out", "snapshot.html")
+    assert "TraceLens" in (root / "snapshot.html").read_text(encoding="utf8")
+    if os.environ.get("CHECK_VIEWER") == "1":
+        subprocess.run(
+            [
+                "node",
+                Path(__file__).with_name("viewer_smoke.cjs"),
+                root / "snapshot.html",
+            ],
+            check=True,
+            timeout=90,
+        )
     assert "new_failure" in cli("synapse", "v2", "v3")
     with ThreadingHTTPServer(("127.0.0.1", 0), Translator) as server:
         thread = Thread(target=server.serve_forever, daemon=True)

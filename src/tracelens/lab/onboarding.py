@@ -117,4 +117,6 @@ def demo(missing=False):
     print("Offline replay verified", decision["decision"])
     print(f'tracelens ask "{folder}" "Show coverage and latency" --rules-only')
     print(f'tracelens replay "{folder}"')
+    print(f'tracelens view "{folder}"')
     print("Next, create your own project with tracelens init --help")
+    return folder

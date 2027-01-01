@@ -1,6 +1,6 @@
 # TraceLens MCP · Autonomous evaluation roadmap
 
-**Status — Phases 9–14 implemented in the [autonomous CLI](examples/lab/AUTONOMOUS.md). [Phase 15 development evaluation](evaluation/PHASE15.md) completed. [Phase 16 reserved comparison](evaluation/PHASE16.md) completed. [Phase 16.5 investigation efficiency](evaluation/PHASE165.md) completed. [Phase 17 installation guide](GETTING_STARTED.md) shipped. Phase 18 remains optional.** This is a separate continuation of the [original plan](PROJECT_PLAN.md) after Phase 8. The optional viewer previously penciled in for Phase 9 moves to the end of this roadmap. The [existing CLI](README.md) continues to investigate recorded Synapse results.
+**Status — Phases 9–14 implemented in the [autonomous CLI](examples/lab/AUTONOMOUS.md). [Phase 15 development evaluation](evaluation/PHASE15.md) completed. [Phase 16 reserved comparison](evaluation/PHASE16.md) completed. [Phase 16.5 investigation efficiency](evaluation/PHASE165.md) completed. [Phase 17 installation guide](GETTING_STARTED.md) shipped. [Phase 18 local dashboard](GETTING_STARTED.md#review-a-saved-run-in-the-dashboard) shipped.** This is a separate continuation of the [original plan](PROJECT_PLAN.md) after Phase 8. The optional viewer previously penciled in for Phase 9 moves to the end of this roadmap. The [existing CLI](README.md) continues to investigate recorded Synapse results.
 
 ## What a developer should be able to do
 
@@ -179,7 +179,7 @@ Compare both planners on 30 new questions with multiple paired examples. Measure
 
 **Exit check** — a fresh installation can run the demo, connect two test versions, generate and grade a suite, inspect a cited failure and replay the result offline. Existing Synapse commands still work.
 
-### Phase 18 · Optional interface after evaluation
+### Phase 18 · Offline evaluation dashboard
 
 Add a small local viewer only if it helps users compare responses, inspect evidence or review generated cases. Reuse the CLI’s stored artifacts and verified decisions. Keep scoring and agent logic in one place.
 
@@ -195,7 +195,8 @@ Add a small local viewer only if it helps users compare responses, inspect evide
 | Phase 16 | Inspect how reliably the workflow detects regressions on unseen examples |
 | Phase 16.5 | Audit which MCP reads were necessary for each question |
 | Phase 17 | Install it and evaluate a supported application using the published guide |
+| Phase 18 | Trace a changed result from the response comparison to the exact MCP calls and cited findings |
 
 **Phase 17 validation** - [Windows and Ubuntu CI](https://github.com/bouchamaboubkeur-tech/5-TraceLens-MCP/actions/runs/53170969431) passed the installed CLI smoke test and regression suite. A local GitHub ZIP installation also ran the documented chat example using Qwen3 8B. Two variations were accepted, all three pairs regressed, and offline replay confirmed HOLD. The [second application test](scripts/installation_smoke.py) uses a separate translation endpoint and an independent JSON mapping. An independent first-time user's onboarding session remains unverified.
 
-**Next optional task** - build the Phase 18 viewer around stored evidence.
+**Phase 18 validation** - The dashboard uses CLI replay before rendering. Tests cover PASS, HOLD, INSUFFICIENT EVIDENCE, altered reports and offline use. The [browser checks](scripts/viewer_smoke.cjs) exercise evidence links, filters, decision details, run switching, brief export and responsive layouts.

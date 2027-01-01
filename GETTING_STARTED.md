@@ -97,6 +97,25 @@ tracelens evaluate tracelens.json --suite suite.json
 
 Inspect the prompts and generation summary before execution. Without `--rules-only`, local Qwen can plan investigations. For a single autonomous command use `tracelens evaluate tracelens.json`. Planning may contact Ollama even during a dry run. Groq is unnecessary. See [retests, budgets and recovery](examples/lab/AUTONOMOUS.md).
 
+## Review a saved run in the dashboard
+
+Run `tracelens demo --view` to start the sample applications, evaluate them and open the results. After an evaluation of your own app, use `tracelens view` from the same directory. With no arguments this selects the most recently modified `reports/*/index.json`. To choose a different report, replace the example paths below with the folders printed by TraceLens.
+
+| Command | Result |
+|---|---|
+| `tracelens view reports/abc123` | Open one verified run in your browser |
+| `tracelens view reports/abc123 reports/xyz456` | Switch between two independent runs using the top menu |
+| `tracelens view reports/abc123 --out dashboard.html` | Create a standalone file without launching a browser |
+
+The viewer checks each run with the same offline replay used by the CLI. It never contacts your apps, an LLM or an MCP server. If replay fails, the viewer stops. Check that the selected folder contains the original sealed evaluation, including `index.json`. Older formats may be incompatible. The viewer cannot open an isolated recording template.
+
+1. **Overview** shows your release decision and paired checks. A single case can have multiple checks across turns, rules and repeats. Pass rates use scored pairs. Median timings use matched required requests. Select **Decision details** for policy thresholds, blockers and gaps.
+2. **Test results** filters by outcome or generated cases. Search case names, pair IDs, prompts or rule IDs. Select a row to compare the expected value, both responses and the grading reasons. A regression means the baseline passed and the candidate failed.
+3. **MCP trace** shows the recorded plan and the sequence of calls to Runs and Specs. Select a citation such as E3 to inspect its arguments and recorded result. Missing calls and partial investigations remain visible. A local rules plan uses the same evidence tools as a model-selected plan.
+4. **Export brief** downloads the selected run's Markdown brief. Review it before sharing.
+
+The viewer writes a static HTML snapshot to `reports/views` unless you specify `--out`. Keep it private. It contains prompts, extracted answers and tool evidence for every selected run. Delete snapshots separately when removing the original recordings. Regenerate the dashboard to recheck the original evidence. Use a JavaScript-enabled browser and open the printed file manually if the browser does not launch.
+
 ## 4. Already have answers?
 
 Create a blank recording for the exact configuration and suite. Use a new filename if one already exists.

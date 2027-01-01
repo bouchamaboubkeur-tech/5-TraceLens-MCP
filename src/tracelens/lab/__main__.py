@@ -39,10 +39,25 @@ def display(result):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--version", action="version", version="TraceLens 0.17.0")
+    cli.add_argument("--version", action="version", version="TraceLens 0.18.0")
     sub = cli.add_subparsers(dest="action", required=True)
     demo = sub.add_parser(
         "demo", help="Run both sample apps locally and verify the report without keys"
+    )
+    view = sub.add_parser("view", help="Open verified reports in an offline dashboard")
+    view.add_argument(
+        "folders",
+        nargs="*",
+        type=Path,
+        help="Run folders (defaults to the most recently sealed run in reports)",
+    )
+    view.add_argument(
+        "--out",
+        type=Path,
+        help="Write a standalone HTML file without opening the browser",
+    )
+    demo.add_argument(
+        "--view", action="store_true", help="Open the verified demo in the dashboard"
     )
     demo.add_argument(
         "--missing", action="store_true", help="Simulate an unavailable candidate"
@@ -127,10 +142,19 @@ def main():
         if name == "run":
             cmd.add_argument("--dry-run", action="store_true")
     args = cli.parse_args()
+    if args.action == "view":
+        from .viewer import show
+
+        return show(args.folders, args.out)
     if args.action == "demo":
         from .onboarding import demo
 
-        return demo(args.missing)
+        folder = demo(args.missing)
+        if args.view:
+            from .viewer import show
+
+            show([folder])
+        return
     if args.action == "init":
         from .onboarding import starter
 

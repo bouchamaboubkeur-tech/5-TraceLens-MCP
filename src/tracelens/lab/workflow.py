@@ -151,6 +151,10 @@ def ask(folder, question, config=None, rules_only=False):
 
 
 def replay(folder):
+    return verified_snapshot(folder)[0]
+
+
+def verified_snapshot(folder):
     """No transport, subprocess, credentials or model required."""
     verify_files(folder)
     p, s, r, scores = inputs(folder)
@@ -176,4 +180,4 @@ def replay(folder):
             or describe_probe(probe, score(p, probe, extra)) != decision["stop"]
         ):
             raise ValueError("Follow-up differs from evidence")
-    return decision
+    return decision, p, s, r, scores, inv
