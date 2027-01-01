@@ -1,14 +1,13 @@
 """Expected state server. No access to observed results."""
 
 import json
-from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
+from .resources import DATA
+
 server = FastMCP("specs", log_level="WARNING")
-SPEC = json.loads(
-    (Path(__file__).resolve().parents[2] / "examples/specs.json").read_bytes()
-)
+SPEC = json.loads((DATA / "specs.json").read_bytes())
 
 
 @server.resource("spec://metrics/replay")

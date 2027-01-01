@@ -15,6 +15,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if self.path == "/unavailable":
+            self.send_error(503)
+            return
         candidate = self.path.startswith("/candidate")
         if self.path.endswith("/chat"):
             text = data["messages"][-1]["content"].lower()

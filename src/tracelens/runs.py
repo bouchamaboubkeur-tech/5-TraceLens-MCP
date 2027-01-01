@@ -1,13 +1,14 @@
 """Read-only measurements server. No access to expected states."""
 
 import json
-from pathlib import Path
 from typing import Literal
 
 from mcp.server.fastmcp import FastMCP
 
+from .resources import DATA
+
 server = FastMCP("runs", log_level="WARNING")
-DATA = Path(__file__).resolve().parents[2] / "examples"
+
 RUNS = {v: json.loads((DATA / f"{v}.json").read_bytes()) for v in ("v2", "v3", "v4")}
 Mode = Literal["replay", "isolated", "burst"]
 Version = Literal["v2", "v3", "v4"]

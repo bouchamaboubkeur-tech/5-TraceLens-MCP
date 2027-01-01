@@ -6,3 +6,7 @@ __pycache__/
 reports/
 *.egg-info/
 *.pyc
+/dist/
+/tracelens.json
+/recording.json
+/suite.json

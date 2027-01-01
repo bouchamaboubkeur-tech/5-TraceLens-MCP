@@ -1,8 +1,28 @@
 [project]
 name = "tracelens-mcp"
-version = "0.15.0"
+version = "0.17.0"
 requires-python = ">=3.12"
 dependencies = ["mcp>=1.12,<2", "pydantic>=2,<3", "httpx>=0.27,<1", "jsonschema>=4,<5"]
+
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+tracelens = "tracelens.lab.__main__:entry"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tracelens"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/specs.json" = "tracelens/samples/specs.json"
+"examples/v2.json" = "tracelens/samples/v2.json"
+"examples/v3.json" = "tracelens/samples/v3.json"
+"examples/v4.json" = "tracelens/samples/v4.json"
+"examples/lab/shopping.json" = "tracelens/samples/lab/shopping.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/tracelens", "examples/*.json", "examples/lab/shopping.json", "README.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

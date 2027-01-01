@@ -1,8 +1,8 @@
 """Adapt bundled replay measurements to the paired grade format."""
 
 import json
-from pathlib import Path
 
+from ..resources import DATA
 from .contract import Grade
 from .scoring import pair, summarize
 
@@ -10,7 +10,7 @@ from .scoring import pair, summarize
 def synapse(base, candidate):
     if base == candidate or not {base, candidate} <= {"v2", "v3", "v4"}:
         raise ValueError("Choose distinct bundled versions")
-    data = Path(__file__).resolve().parents[3] / "examples"
+    data = DATA
     specs = json.loads((data / "specs.json").read_bytes())
     expected = {
         (case, n)
