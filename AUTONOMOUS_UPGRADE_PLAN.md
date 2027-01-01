@@ -1,6 +1,6 @@
 # TraceLens MCP · Autonomous evaluation roadmap
 
-**Status — Phases 9–14 implemented in the [autonomous CLI](examples/lab/AUTONOMOUS.md). [Phase 15 development evaluation](evaluation/PHASE15.md) completed. [Phase 16 reserved comparison](evaluation/PHASE16.md) completed. [Phase 16.5 investigation efficiency](evaluation/PHASE165.md) completed. Phases 17–18 remain planned.** This is a separate continuation of the [original plan](PROJECT_PLAN.md) after Phase 8. The optional viewer previously penciled in for Phase 9 moves to the end of this roadmap. The [existing CLI](README.md) continues to investigate recorded Synapse results.
+**Status — Phases 9–14 implemented in the [autonomous CLI](examples/lab/AUTONOMOUS.md). [Phase 15 development evaluation](evaluation/PHASE15.md) completed. [Phase 16 reserved comparison](evaluation/PHASE16.md) completed. [Phase 16.5 investigation efficiency](evaluation/PHASE165.md) completed. [Phase 17 installation guide](GETTING_STARTED.md) shipped. Phase 18 remains optional.** This is a separate continuation of the [original plan](PROJECT_PLAN.md) after Phase 8. The optional viewer previously penciled in for Phase 9 moves to the end of this roadmap. The [existing CLI](README.md) continues to investigate recorded Synapse results.
 
 ## What a developer should be able to do
 
@@ -196,4 +196,6 @@ Add a small local viewer only if it helps users compare responses, inspect evide
 | Phase 16.5 | Audit which MCP reads were necessary for each question |
 | Phase 17 | Install it and evaluate a supported application using the published guide |
 
-**Next development task** — package the workflow and validate onboarding on Windows and Linux in Phase 17. Retain the Phase 16 results as measured and use fresh data for any later tuning.
+**Phase 17 validation** - [Windows and Ubuntu CI](https://github.com/bouchamaboubkeur-tech/5-TraceLens-MCP/actions/runs/53170969431) passed the installed CLI smoke test and regression suite. A local GitHub ZIP installation also ran the documented chat example using Qwen3 8B. Two variations were accepted, all three pairs regressed, and offline replay confirmed HOLD. The [second application test](scripts/installation_smoke.py) uses a separate translation endpoint and an independent JSON mapping. An independent first-time user's onboarding session remains unverified.
+
+**Next optional task** - build the Phase 18 viewer around stored evidence.

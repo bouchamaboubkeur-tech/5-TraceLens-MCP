@@ -1,12 +1,41 @@
 # TraceLens MCP
 
-**A local AI agent that investigates regressions across model runs.** Qwen3 8B chooses what to investigate. Two Model Context Protocol (MCP) servers supply the evidence. Python verifies each finding and applies the release policy.
+**Compare two versions of an AI application before you ship.** TraceLens tests your endpoints with the same prompts, checks both answers against your requirements and investigates regressions through two read-only MCP servers. Run locally with deterministic rules or add Qwen3 8B for test generation and investigation planning.
 
-[![Watch the 60-second TraceLens demo](portfolio/TraceLens-Cover.jpg)](portfolio/TraceLens-Demo.mp4)
+## Install and try it
 
-[Watch or download the MP4](portfolio/TraceLens-Demo.mp4?raw=true) · [Chapter guide](portfolio/README.md) · [Recorded MCP evidence](portfolio/session.json) · [Evaluation](evaluation/PHASE75.md)
+In a Python 3.12 virtual environment, run these two commands. The demo needs no API key or model.
 
-## Test your own application
+```sh
+python -m pip install https://github.com/bouchamaboubkeur-tech/5-TraceLens-MCP/archive/refs/heads/main.zip
+tracelens demo
+```
+
+**[Set up Windows or Linux and connect your app](GETTING_STARTED.md)** | [Installation tests](https://github.com/bouchamaboubkeur-tech/5-TraceLens-MCP/actions/workflows/install.yml)
+
+[![Watch the 49-second CLI walkthrough](portfolio/CLI-Cover.png)](portfolio/TraceLens-CLI.mp4)
+
+[Watch the walkthrough](portfolio/TraceLens-CLI.mp4?raw=true) | [Demo evidence and commands](portfolio/README.md)
+
+The sample candidate recommends a $650 laptop under a $500 cap. Five of six paired checks regress, so TraceLens recommends **HOLD**. Run `tracelens demo --missing` to see why an unavailable candidate yields **INSUFFICIENT EVIDENCE**.
+
+## Connect your own endpoints
+
+Replace the URLs with your authorized staging endpoints. This example sends a JSON question and reads the answer field. Edit the generated file to match your app, then check the call estimate before running the final command.
+
+```sh
+tracelens init --connector message --base http://127.0.0.1:8000/old --candidate http://127.0.0.1:8000/new --prompt "French for hello?" --expected bonjour
+tracelens evaluate tracelens.json --rules-only --dry-run
+tracelens evaluate tracelens.json --rules-only
+```
+
+Omit `--rules-only` with local Ollama and `qwen3:8b` installed to generate variations and plan the investigation. The [guide](GETTING_STARTED.md) covers chat completions, authentication, offline recordings, privacy and troubleshooting.
+
+![Application evaluation architecture](portfolio/application.png)
+
+[Editable architecture](portfolio/application.svg) | [CLI implementation](src/tracelens/lab) | [Automated installation test](scripts/installation_smoke.py)
+
+## Run the repository examples
 
 [Run an autonomous evaluation](examples/lab/AUTONOMOUS.md) against two authorized JSON endpoints. TraceLens generates a shared test suite, executes both versions, grades each pair and investigates the results through two scoped MCP servers. The final brief cites verified observations and records what remains unknown.
 
@@ -47,6 +76,10 @@ The optimized local workflow detected **15/15 seeded defect trials**, up from **
 [Read the comparison, costs and limitations](evaluation/PHASE15.md) · [Inspect the measured results](evaluation/phase15_results/summary.json)
 
 ## Would you ship v3?
+
+[![Watch the 60-second TraceLens demo](portfolio/TraceLens-Cover.jpg)](portfolio/TraceLens-Demo.mp4)
+
+[Watch or download the MP4](portfolio/TraceLens-Demo.mp4?raw=true) · [Chapter guide](portfolio/README.md) · [Recorded MCP evidence](portfolio/session.json) · [Evaluation](evaluation/PHASE75.md)
 
 Synapse v3 scored **1.00 on both entity and relationship F1**, just like v2. Yet the number of turns with correct claim states dropped from **10/12 to 8/12**. The graph captured the right amount, €350, but classified the budget as a fact instead of a constraint.
 

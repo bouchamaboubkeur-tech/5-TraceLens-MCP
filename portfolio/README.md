@@ -1,3 +1,21 @@
+# Application evaluation in 49 seconds
+
+[Play the silent CLI walkthrough](TraceLens-CLI.mp4?raw=true) | [Installation guide](../GETTING_STARTED.md) | [Architecture](application.svg)
+
+This edited walkthrough uses two verified runs of the installed CLI. Both use the local rules planner with real HTTP requests to synthetic applications and two MCP stdio servers. The displayed replay path uses RUN_ID as a placeholder.
+
+| Time | Recorded findings |
+|---|---|
+| 00:00 | `tracelens demo` starts two local applications. |
+| 00:07 | P1 compares $500 with $650 under an explicit $500 cap. |
+| 00:14 | P2 compares $480 with $700 under the inherited cap. |
+| 00:21 | E1 provides paired outcomes, E2 provides the rule, E3 and E5 verify observations, and E4 and E6 verify the case context. |
+| 00:28 | Five of six paired checks regress. Offline replay verifies HOLD. |
+| 00:35 | `tracelens demo --missing` returns INSUFFICIENT EVIDENCE after HTTP 503 responses. |
+| 00:42 | Use `tracelens init --help` to start your own project. |
+
+Reproduce the evidence with the two demo commands. Compare the printed brief with `investigation.json` in each run folder. Run IDs and measured timings vary.
+
 # TraceLens in 60 seconds
 
 [Play the silent demo](TraceLens-Demo.mp4?raw=true) · [Inspect all three traces](session.json) · [Run locally](../README.md#run-it-live)
